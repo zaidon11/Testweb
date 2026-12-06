@@ -12,8 +12,8 @@
       --font-main: 'Cairo', system-ui, -apple-system, sans-serif;
       --radius-xl: 20px;
       --radius-lg: 15px;
-      --radius-md: 11px;
-      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
       --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
       --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -25,20 +25,20 @@
       --bg-card-hover: #1b263b;
       --bg-input: #0e1420;
       --bg-subtle: rgba(255, 255, 255, 0.04);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.26);
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
       --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-faint: #64748b;
+      --text-muted: #cbd5e1;
+      --text-faint: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-soft: rgba(59, 130, 246, 0.15);
       --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-soft: rgba(16, 185, 129, 0.15);
       --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-soft: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.15);
       --shadow-3d: 0 10px 24px -6px rgba(0, 0, 0, 0.55), 0 2px 0 0 rgba(255, 255, 255, 0.05) inset, 0 -2px 0 0 rgba(0, 0, 0, 0.45) inset;
       --shadow-btn-3d: 0 4px 0 0 rgba(15, 23, 42, 0.85), 0 8px 16px -4px rgba(0, 0, 0, 0.45);
       --skeleton-base: #192234;
@@ -53,20 +53,20 @@
       --bg-card-hover: #f8fafc;
       --bg-input: #f8fafc;
       --bg-subtle: rgba(15, 23, 42, 0.035);
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --text-faint: #64748b;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --accent-soft: rgba(37, 99, 235, 0.1);
       --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.1);
+      --success-soft: rgba(5, 150, 105, 0.11);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.12);
       --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
+      --danger-soft: rgba(220, 38, 38, 0.11);
       --shadow-3d: 0 10px 22px -8px rgba(15, 23, 42, 0.12), 0 2px 0 0 rgba(255, 255, 255, 0.9) inset, 0 -2px 0 0 rgba(15, 23, 42, 0.06) inset;
       --shadow-btn-3d: 0 3px 0 0 rgba(15, 23, 42, 0.14), 0 6px 12px -4px rgba(15, 23, 42, 0.14);
       --skeleton-base: #e2e8f0;
@@ -83,9 +83,10 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-main);
+      font-size: 16px;
       background-color: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
       transition: background-color var(--transition-med), color var(--transition-med);
       font-variant-numeric: tabular-nums;
@@ -108,9 +109,9 @@
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 13px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,8 +126,8 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-md);
       background: linear-gradient(145deg, var(--accent), #1d4ed8);
       color: #fff;
@@ -137,53 +138,55 @@
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin: 0;
       letter-spacing: -0.01em;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--success);
       display: inline-block;
     }
 
     .status-dot.cloud {
-      background: var(--accent);
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     /* Buttons & 3D Touch */
     .btn {
       font-family: var(--font-main);
-      font-size: 0.86rem;
+      font-size: 0.94rem;
       font-weight: 700;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
       border-radius: var(--radius-md);
-      padding: 9px 14px;
+      padding: 10px 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
       box-shadow: var(--shadow-btn-3d);
       transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -236,22 +239,22 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      padding: 7px 13px;
+      font-size: 0.88rem;
       border-radius: var(--radius-sm);
     }
 
     .btn svg, .nav-tab svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     /* Navigation Tabs */
     .nav-strip {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 16px auto 0;
-      padding: 0 20px;
+      padding: 0 22px;
       width: 100%;
     }
 
@@ -260,7 +263,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       background: var(--bg-elevated);
-      padding: 7px;
+      padding: 8px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-3d);
@@ -268,12 +271,12 @@
 
     .nav-tab {
       font-family: var(--font-main);
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
@@ -291,16 +294,16 @@
     .nav-tab.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(59, 130, 246, 0.28);
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.3);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.14);
     }
 
     /* Main Container */
     .main-content {
-      max-width: 1280px;
+      max-width: 1320px;
       width: 100%;
-      margin: 18px auto 48px;
-      padding: 0 20px;
+      margin: 18px auto 52px;
+      padding: 0 22px;
       flex: 1;
     }
 
@@ -330,7 +333,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-3d);
-      padding: 20px;
+      padding: 22px;
       transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
     }
 
@@ -348,7 +351,7 @@
     }
 
     .section-title {
-      font-size: 1.08rem;
+      font-size: 1.18rem;
       font-weight: 800;
       margin: 0;
       display: flex;
@@ -357,9 +360,9 @@
     }
 
     .section-desc {
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin: 2px 0 0;
+      margin: 3px 0 0;
     }
 
     /* KPI / Summary Grid */
@@ -374,7 +377,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 17px;
       box-shadow: var(--shadow-3d);
       display: flex;
       flex-direction: column;
@@ -382,37 +385,38 @@
     }
 
     .kpi-label {
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .kpi-value {
-      font-size: 1.32rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       color: var(--text-faint);
     }
 
-    /* Form & Box Grid (Desktop-first + Mobile clean) */
+    /* Form & Box Grid */
     .shift-meta-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 8px;
     }
 
     .boxes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 18px;
     }
 
@@ -420,11 +424,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow-3d);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       position: relative;
     }
 
@@ -433,12 +437,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .box-card-title {
-      font-size: 0.98rem;
+      font-size: 1.12rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -447,9 +452,9 @@
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -464,35 +469,52 @@
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .field-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field-hint {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .input, .select, .textarea {
       width: 100%;
       font-family: var(--font-main);
-      font-size: 0.92rem;
+      font-size: 1.02rem;
+      font-weight: 600;
       color: var(--text-main);
       background: var(--bg-input);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
+      padding: 12px 14px;
       outline: none;
       transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
     .input.money {
-      font-size: 1.05rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
+      padding: 13px 15px;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-faint);
     }
 
     .input:focus, .select:focus, .textarea:focus {
@@ -501,25 +523,25 @@
     }
 
     .textarea {
-      min-height: 68px;
+      min-height: 76px;
       resize: vertical;
     }
 
     .two-col-mini {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .mini-stat-bar {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 9px 12px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -534,19 +556,19 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: var(--bg-input);
-      padding: 4px;
+      padding: 5px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
     }
 
     .seg-btn {
       font-family: var(--font-main);
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all var(--transition-fast);
@@ -569,12 +591,12 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       text-align: right;
     }
 
     th, td {
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -582,7 +604,7 @@
     th {
       background: var(--bg-subtle);
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -606,14 +628,14 @@
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 12px;
-      font-size: 0.8rem;
+      padding: 14px;
+      font-size: 0.9rem;
       white-space: pre-wrap;
       color: var(--text-main);
-      max-height: 240px;
+      max-height: 260px;
       overflow-y: auto;
       margin: 10px 0 12px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Skeleton / Ghost Loading */
@@ -630,16 +652,11 @@
     }
 
     .skeleton-box {
-      height: 170px;
+      height: 180px;
       border-radius: var(--radius-xl);
     }
 
-    .skeleton-line {
-      height: 16px;
-      margin-bottom: 10px;
-    }
-
-    /* Custom Modal (No native browser popups) */
+    /* Custom Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -661,14 +678,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 90dvh;
       overflow-y: auto;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), var(--shadow-3d);
-      padding: 22px;
+      padding: 24px;
       transform: scale(0.95) translateY(10px);
       transition: transform var(--transition-med);
     }
@@ -683,12 +700,12 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
     .modal-title {
-      font-size: 1.02rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin: 0;
     }
@@ -699,7 +716,7 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 18px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -713,7 +730,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 360px;
+      max-width: 380px;
     }
 
     .toast {
@@ -722,8 +739,8 @@
       border: 1px solid var(--border-strong);
       border-right: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
-      font-size: 0.85rem;
+      padding: 12px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
       box-shadow: var(--shadow-3d);
       animation: toastIn var(--transition-med) both;
@@ -746,10 +763,9 @@
 
     .empty-state p {
       margin: 6px 0 0;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
     }
 
-    /* Responsive */
     @media (max-width: 1024px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .reports-grid { grid-template-columns: 1fr; }
@@ -762,11 +778,11 @@
     }
 
     @media (max-width: 540px) {
-      .topbar-inner { padding: 10px 14px; }
+      .topbar-inner { padding: 11px 14px; }
       .nav-strip, .main-content { padding-left: 14px; padding-right: 14px; }
       .kpi-grid { grid-template-columns: 1fr; }
       .two-col-mini { grid-template-columns: 1fr; }
-      .btn { padding: 8px 11px; font-size: 0.82rem; }
+      .btn { padding: 9px 12px; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -785,8 +801,8 @@
           <div>
             <h1 class="brand-title">نظام جرد المحل</h1>
             <div class="brand-sub">
-              <span class="status-dot" id="connDot"></span>
-              <span id="connLabel">تخزين محلي نشط</span>
+              <span class="status-dot cloud" id="connDot"></span>
+              <span id="connLabel">جاري الاتصال بـ Firebase...</span>
               <span>•</span>
               <span id="activeOwnerBadge">وضع العامل</span>
             </div>
@@ -834,13 +850,13 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <!-- Skeleton Placeholder (Shown during initial/cloud loading) -->
+      <!-- Skeleton Placeholder -->
       <div id="skeletonLoader" style="display: none;">
         <div class="kpi-grid">
-          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
-          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
-          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
-          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 108px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 108px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 108px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 108px; border-radius: 15px;"></div>
         </div>
         <div class="boxes-grid">
           <div class="skeleton skeleton-box"></div>
@@ -896,10 +912,10 @@
           <div class="section-head" style="margin-bottom: 10px;">
             <div>
               <h2 class="section-title">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
                 <span>استلام ومطابقة بداية الشفت</span>
               </h2>
-              <p class="section-desc" id="handoverDesc">يتحقق العامل من مبالغ المحل عند الفتح مقارنة بآخر جرد مختوم.</p>
+              <p class="section-desc" id="handoverDesc">(يتأكد العامل من فلوس وكارتون وبرنامج المحل أول ما يفتح ويطابقها مع آخر ختم)</p>
             </div>
             <div id="handoverStatusBadge"></div>
           </div>
@@ -921,13 +937,14 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">بيانات الشفت الحالي</h2>
-              <p class="section-desc">اختر نوع الشفت (صباحي أو ليلي) واكتب اسم العامل قبل إدخال المبالغ.</p>
+              <p class="section-desc">(يختار العامل نوع الشفت صباحي أو ليلي، ويكتب اسمه وتاريخ اليوم)</p>
             </div>
           </div>
 
           <div class="shift-meta-grid">
             <div class="field-group">
               <label class="field-label">نوع الشفت</label>
+              <span class="field-hint">(اختر صباحي إذا دوام الصبح، أو ليلي إذا دوام الليل)</span>
               <div class="seg-group" role="group" aria-label="نوع الشفت">
                 <button type="button" class="seg-btn active" data-shift-type="morning" id="shiftTypeMorning">شفت صباحي</button>
                 <button type="button" class="seg-btn" data-shift-type="night" id="shiftTypeNight">شفت ليلي</button>
@@ -936,11 +953,13 @@
 
             <div class="field-group">
               <label class="field-label" for="workerNameInput">اسم العامل</label>
+              <span class="field-hint">(اكتب اسمك حتى يُعرف منو سجل وختم هذا الشفت)</span>
               <input type="text" class="input" id="workerNameInput" placeholder="مثال: علي / حسين..." />
             </div>
 
             <div class="field-group">
               <label class="field-label" for="shiftDateInput">تاريخ الشفت</label>
+              <span class="field-hint">(تاريخ اليوم الذي يجري فيه الجرد والتعزيل)</span>
               <input type="date" class="input" id="shiftDateInput" />
             </div>
           </div>
@@ -953,7 +972,7 @@
             <div class="box-card-header">
               <h3 class="box-card-title">
                 <span class="badge badge-info">1</span>
-                <span>صندوق التليفونات (جديد / أقساط)</span>
+                <span>صندوق التليفونات</span>
               </h3>
               <span class="badge badge-success" id="deltaPhonesBadge">زيادة: 0</span>
             </div>
@@ -961,13 +980,15 @@
             <div class="field-group">
               <label class="field-label" for="valPhones">
                 <span>المبلغ الحالي بالصندوق</span>
-                <span id="openPhonesHint">الاستلام: 0</span>
+                <span id="openPhonesHint" style="font-size:0.86rem; color:var(--text-muted);">الاستلام: 0</span>
               </label>
+              <span class="field-hint">(اكتب إجمالي فلوس التليفونات الموجودة الآن: مبيعات جديدة أو تسديد أقساط)</span>
               <input type="text" inputmode="numeric" class="input money box-money-input" data-box="phones" id="valPhones" placeholder="0" />
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="notePhones">ملاحظة التليفونات (بيع نقد / تسديد قسط / تفاصيل)</label>
+              <label class="field-label" for="notePhones">ملاحظة التليفونات</label>
+              <span class="field-hint">(اكتب شنو صار بالصندوق: بيع جهاز نقد، أو تسديد قسط وشكد المبلغ)</span>
               <input type="text" class="input" id="notePhones" placeholder="مثال: تسديد قسط 50,000 أو بيع جهاز..." />
             </div>
           </div>
@@ -977,7 +998,7 @@
             <div class="box-card-header">
               <h3 class="box-card-title">
                 <span class="badge badge-info">2</span>
-                <span>صندوق الإكسسوارات اليومي</span>
+                <span>صندوق الإكسسوارات</span>
               </h3>
               <span class="badge badge-success" id="deltaAccessoriesBadge">زيادة: 0</span>
             </div>
@@ -985,13 +1006,15 @@
             <div class="field-group">
               <label class="field-label" for="valAccessories">
                 <span>المبلغ الحالي بالصندوق</span>
-                <span id="openAccessoriesHint">الاستلام: 0</span>
+                <span id="openAccessoriesHint" style="font-size:0.86rem; color:var(--text-muted);">الاستلام: 0</span>
               </label>
+              <span class="field-hint">(اكتب كل الفلوس الموجودة حالياً في صندوق الإكسسوارات اليومي)</span>
               <input type="text" inputmode="numeric" class="input money box-money-input" data-box="accessories" id="valAccessories" placeholder="0" />
             </div>
 
             <div class="field-group">
               <label class="field-label" for="noteAccessories">ملاحظة الإكسسوارات</label>
+              <span class="field-hint">(اكتب أي ملاحظة مهمة عن الإكسسوارات أو مبيعات اليوم إذا حبيت)</span>
               <input type="text" class="input" id="noteAccessories" placeholder="مثال: شاحنات، كفرات، سماعات..." />
             </div>
           </div>
@@ -1009,13 +1032,15 @@
             <div class="field-group">
               <label class="field-label" for="valRepair">
                 <span>المبلغ الحالي بالصندوق</span>
-                <span id="openRepairHint">الاستلام: 0</span>
+                <span id="openRepairHint" style="font-size:0.86rem; color:var(--text-muted);">الاستلام: 0</span>
               </label>
+              <span class="field-hint">(اكتب الفلوس الموجودة حالياً في صندوق التصليح وأجور الصيانة)</span>
               <input type="text" inputmode="numeric" class="input money box-money-input" data-box="repair" id="valRepair" placeholder="0" />
             </div>
 
             <div class="field-group">
               <label class="field-label" for="noteRepair">ملاحظة التصليح</label>
+              <span class="field-hint">(اكتب شنو صلحت اليوم: تبديل شاشة، سوفت وير، أو جهاز بعده قيد العمل)</span>
               <input type="text" class="input" id="noteRepair" placeholder="مثال: تبديل شاشة، سوفت وير، سوكت..." />
             </div>
           </div>
@@ -1034,28 +1059,31 @@
               <div class="field-group">
                 <label class="field-label" for="valKarton">
                   <span>الكارتون (نقد الرصيد)</span>
-                  <span id="openKartonHint">0</span>
+                  <span id="openKartonHint" style="font-size:0.84rem; color:var(--text-muted);">0</span>
                 </label>
+                <span class="field-hint">(الفلوس الكاش الموجودة الآن بصندوق الرصيد)</span>
                 <input type="text" inputmode="numeric" class="input money box-money-input" data-box="karton" id="valKarton" placeholder="0" />
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="valProgram">
                   <span>البرنامج (إنتشار)</span>
-                  <span id="openProgramHint">0</span>
+                  <span id="openProgramHint" style="font-size:0.84rem; color:var(--text-muted);">0</span>
                 </label>
+                <span class="field-hint">(الرصيد المتبقي حالياً داخل برنامج إنتشار)</span>
                 <input type="text" inputmode="numeric" class="input money box-money-input" data-box="program" id="valProgram" placeholder="0" />
               </div>
             </div>
 
             <div class="mini-stat-bar">
               <span>إجمالي الرصيد الآن (كارتون + برنامج):</span>
-              <strong id="currentCombinedBalance">0</strong>
+              <strong id="currentCombinedBalance" style="font-size:1.05rem;">0</strong>
               <span id="openCombinedBalanceHint" style="color: var(--text-muted);">بداية الشفت: 0</span>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="noteBalance">ملاحظة الرصيد</label>
+              <span class="field-hint">(اكتب أي ملاحظة عن الكارتات أو برنامج إنتشار أو تسديد رصيد)</span>
               <input type="text" class="input" id="noteBalance" placeholder="مثال: حركة كارتات وبيع رصيد..." />
             </div>
           </div>
@@ -1066,29 +1094,31 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">المصاريف / المسحوبات وختم الشفت</h2>
-              <p class="section-desc">سجّل أي صرف أو سحب من الصندوق خلال الشفت حتى يُحسب ضمن الحركة ولا يظهر كعجز.</p>
+              <p class="section-desc">(إذا صرفت أو سحبت فلوس خلال الشفت اكتب المبلغ والسبب حتى لا يُحسب نقصاً)</p>
             </div>
           </div>
 
           <div class="two-col-mini" style="margin-bottom: 16px;">
             <div class="field-group">
               <label class="field-label" for="valExpense">مبلغ المصاريف / المسحوبات</label>
+              <span class="field-hint">(اكتب المبلغ المصروف من المحل خلال هذا الشفت إن وُجد)</span>
               <input type="text" inputmode="numeric" class="input money" id="valExpense" placeholder="0" />
             </div>
 
             <div class="field-group">
               <label class="field-label" for="noteExpense">سبب الصرف أو السحب</label>
+              <span class="field-hint">(اذكر سبب الصرف بوضوح: ريوك، غداء، شراء غرض للمحل...)</span>
               <input type="text" class="input" id="noteExpense" placeholder="مثال: ريوك، غداء، شراء غرض للمحل..." />
             </div>
           </div>
 
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-            <div class="btn-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn btn-ghost btn-sm" id="saveDraftBtn">حفظ مسودة حالية</button>
               <button type="button" class="btn btn-ghost btn-sm" id="clearDraftBtn">مسح الحقول</button>
             </div>
 
-            <button type="button" class="btn btn-primary" id="openSealModalBtn" style="padding: 11px 22px; font-size: 0.95rem;">
+            <button type="button" class="btn btn-primary" id="openSealModalBtn" style="padding: 12px 24px; font-size: 1.02rem;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
               <span>ختم وإغلاق الشفت</span>
             </button>
@@ -1102,7 +1132,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">تقرير نهاية اليوم الموحد</h2>
-              <p class="section-desc">يجمع حركة الشفت الصباحي والشفت الليلي للتاريخ المحدد في خلاصة واحدة.</p>
+              <p class="section-desc">(يجمع حركة الشفت الصباحي والشفت الليلي للتاريخ المحدد في خلاصة واحدة)</p>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <input type="date" class="input" id="reportDatePicker" style="width: auto;" />
@@ -1116,30 +1146,30 @@
           <!-- Template 1: Full Inventory -->
           <div class="card-3d">
             <div class="section-head" style="margin-bottom: 6px;">
-              <h3 class="section-title" style="font-size: 0.98rem;">1. جرد شامل لليوم</h3>
+              <h3 class="section-title" style="font-size: 1.05rem;">1. جرد شامل لليوم</h3>
               <button type="button" class="btn btn-primary btn-sm" data-copy-target="previewFull">نسخ الجرد الشامل</button>
             </div>
-            <p class="section-desc">كل المعلومات: الافتتاح، الإغلاق، الزيادة، المصاريف، والملاحظات.</p>
+            <p class="section-desc">(كل المعلومات: الافتتاح، الإغلاق، الزيادة، المصاريف، والملاحظات)</p>
             <div class="report-preview" id="previewFull"></div>
           </div>
 
           <!-- Template 2: Remaining Cash Only -->
           <div class="card-3d">
             <div class="section-head" style="margin-bottom: 6px;">
-              <h3 class="section-title" style="font-size: 0.98rem;">2. المبالغ الكلية المتبقية</h3>
+              <h3 class="section-title" style="font-size: 1.05rem;">2. المبالغ الكلية المتبقية</h3>
               <button type="button" class="btn btn-success btn-sm" data-copy-target="previewTotals">نسخ المتبقي فقط</button>
             </div>
-            <p class="section-desc">فقط المبالغ الموجودة حالياً بكل صندوق (والكارتون والبرنامج).</p>
+            <p class="section-desc">(فقط المبالغ الموجودة حالياً بكل صندوق والكارتون والبرنامج)</p>
             <div class="report-preview" id="previewTotals"></div>
           </div>
 
           <!-- Template 3: Movement & Delta Only -->
           <div class="card-3d">
             <div class="section-head" style="margin-bottom: 6px;">
-              <h3 class="section-title" style="font-size: 0.98rem;">3. الفتح والتعزيل وفرق الزيادة</h3>
+              <h3 class="section-title" style="font-size: 1.05rem;">3. الفتح والتعزيل وفرق الزيادة</h3>
               <button type="button" class="btn btn-warning btn-sm" data-copy-target="previewDelta">نسخ الزيادة والحركة</button>
             </div>
-            <p class="section-desc">أول ما فتح المحل + من عزل + شكد فرق الزيادة لكل صندوق.</p>
+            <p class="section-desc">(أول ما فتح المحل + من عزل + شكد فرق الزيادة لكل صندوق)</p>
             <div class="report-preview" id="previewDelta"></div>
           </div>
         </div>
@@ -1151,7 +1181,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">سجل الشفتات المختومة</h2>
-              <p class="section-desc">أرشيف كامل للشفتات الصباحية والليلية مع تفاصيل الصناديق والملاحظات.</p>
+              <p class="section-desc">(أرشيف كامل للشفتات الصباحية والليلية مع تفاصيل الصناديق والملاحظات)</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <select class="select" id="historyTypeFilter" style="width: auto;">
@@ -1170,10 +1200,10 @@
 
       <!-- 4. OWNER / ADMIN PANEL -->
       <section class="view-section" id="view-owner">
-        <div id="ownerLockedCard" class="card-3d" style="text-align: center; padding: 36px 20px;">
+        <div id="ownerLockedCard" class="card-3d" style="text-align: center; padding: 38px 20px;">
           <h2 class="section-title" style="justify-content: center; margin-bottom: 8px;">لوحة إدارة المالك مقفولة</h2>
           <p class="section-desc" style="margin-bottom: 18px;">
-            أدخل رمز الإدارة للوصول إلى التعديل الكامل، التنبيهات والفروقات، التصفير الجزئي/الكلي، النسخ الاحتياطي، وإعدادات Firebase.
+            (أدخل رمز الإدارة الرقمي للوصول إلى التعديل الكامل، التنبيهات، التصفير، والنسخ الاحتياطي)
           </p>
           <button type="button" class="btn btn-warning" id="unlockOwnerPanelBtn">فتح لوحة المالك برمز الإدارة</button>
         </div>
@@ -1184,7 +1214,7 @@
             <div class="section-head" style="margin-bottom: 0;">
               <div>
                 <h2 class="section-title">تحكم وصلاحيات المالك الكاملة</h2>
-                <p class="section-desc">يمكنك تعديل أي رقم أو تاريخ أو ملاحظة، وتصفير أي صندوق أو كل المحل.</p>
+                <p class="section-desc">(تعديل أي رقم أو تاريخ أو ملاحظة، وتصفير أي صندوق أو كل المحل)</p>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <button type="button" class="btn btn-primary btn-sm" id="openInitialBalanceModalBtn">ضبط الرصيد الافتتاحي الأول</button>
@@ -1199,7 +1229,7 @@
             <div class="section-head">
               <div>
                 <h3 class="section-title">تنبيهات الفروقات والنقص (خاصة بالمالك)</h3>
-                <p class="section-desc">تظهر هنا أي حالات نقص غير مبررة أو ملاحظات استلام/تعزيل تستوجب الانتباه.</p>
+                <p class="section-desc">(تظهر هنا أي حالات نقص أو ملاحظات استلام تستوجب الانتباه)</p>
               </div>
               <span class="badge badge-danger" id="alertsCountBadge">0 تنبيه</span>
             </div>
@@ -1211,20 +1241,20 @@
             <div class="section-head">
               <div>
                 <h3 class="section-title">إدارة وتعديل سجل الشفتات</h3>
-                <p class="section-desc">تعديل أي رقم أو تاريخ أو وقت أو ملاحظة أو حذف سجل خاطئ.</p>
+                <p class="section-desc">(تعديل أي رقم أو تاريخ أو وقت أو ملاحظة أو حذف سجل خاطئ)</p>
               </div>
             </div>
             <div id="ownerHistoryContainer"></div>
           </div>
 
-          <!-- Backup & Firebase Integration Placeholders -->
+          <!-- Backup & Pin Grid -->
           <div class="boxes-grid">
             <!-- Backup / Restore -->
             <div class="card-3d">
               <div class="section-head">
                 <div>
-                  <h3 class="section-title">النسخ الاحتياطي المحلي (JSON)</h3>
-                  <p class="section-desc">احفظ نسخة من بياناتك على الجهاز أو استرجعها بأي وقت.</p>
+                  <h3 class="section-title">النسخ الاحتياطي (JSON)</h3>
+                  <p class="section-desc">(حفظ نسخة احتياطية على الجهاز أو استرجاعها بأي وقت)</p>
                 </div>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1234,44 +1264,18 @@
               </div>
             </div>
 
-            <!-- Firebase Ready Config -->
+            <!-- Change Admin Pin -->
             <div class="card-3d">
-              <div class="section-head">
+              <div class="section-head" style="margin-bottom: 10px;">
                 <div>
-                  <h3 class="section-title">إعدادات الربط السحابي (Firebase)</h3>
-                  <p class="section-desc">جاهز لربط Firebase Realtime Database عند اكتمال التجربة المحلية.</p>
+                  <h3 class="section-title">تغيير رمز دخول المالك</h3>
+                  <p class="section-desc">(الرمز الافتراضي الحالي هو <strong>1234</strong> — أرقام فقط)</p>
                 </div>
               </div>
-
-              <div class="field-group" style="margin-bottom: 10px;">
-                <label class="field-label" for="fbDatabaseUrl">Database URL</label>
-                <input type="text" class="input" id="fbDatabaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="password" inputmode="numeric" pattern="[0-9]*" class="input" id="newOwnerPinInput" placeholder="الرمز الجديد (أرقام فقط)" style="flex: 1; min-width: 180px;" />
+                <button type="button" class="btn btn-warning btn-sm" id="updateOwnerPinBtn">تحديث الرمز</button>
               </div>
-
-              <div class="field-group" style="margin-bottom: 10px;">
-                <label class="field-label" for="fbApiKey">API Key / Token (اختياري حسب قواعد القراءة/الكتابة)</label>
-                <input type="text" class="input" id="fbApiKey" placeholder="أدخل المفتاح أو التوكن هنا عند الربط" />
-              </div>
-
-              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                <button type="button" class="btn btn-primary btn-sm" id="saveFirebaseConfigBtn">حفظ إعدادات Firebase</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="testSkeletonSyncBtn">معاينة تحميل الظل (Skeleton)</button>
-                <span class="badge badge-info" id="fbStatusBadge">وضع محلي حالياً</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Change Admin Pin -->
-          <div class="card-3d" style="margin-top: 18px;">
-            <div class="section-head" style="margin-bottom: 10px;">
-              <div>
-                <h3 class="section-title">تغيير رمز دخول المالك</h3>
-                <p class="section-desc">الرمز الافتراضي الحالي هو <strong>1234</strong> — يُنصح بتغييره إلى رمزك الخاص.</p>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; max-width: 380px; flex-wrap: wrap;">
-              <input type="password" class="input" id="newOwnerPinInput" placeholder="الرمز الجديد (4 أرقام أو أكثر)" style="flex: 1; min-width: 180px;" />
-              <button type="button" class="btn btn-warning btn-sm" id="updateOwnerPinBtn">تحديث الرمز</button>
             </div>
           </div>
         </div>
@@ -1294,20 +1298,32 @@
   <!-- TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer"></div>
 
+  <!-- Firebase Realtime Database SDK (Compat for reliable single-file setup) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "shop_ledger_v1_state";
+      // Isolated Firebase Configuration & Dedicated Database Node
+      const firebaseConfig = {
+        apiKey: "AIzaSyB5c6Nl5iAdsw6VkqCy2GaflmxjXWRY7po",
+        authDomain: "shoplist1-91116.firebaseapp.com",
+        databaseURL: "https://shoplist1-91116-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "shoplist1-91116",
+        storageBucket: "shoplist1-91116.firebasestorage.app",
+        messagingSenderId: "723022445878",
+        appId: "1:723022445878:web:05bcdc05953130329e4797"
+      };
+
+      // Dedicated isolated path so it never mixes with "installment", "customer", or other apps
+      const FIREBASE_ISOLATED_PATH = "isolated_apps/shop_shifts_ledger_v1";
+      const STORAGE_KEY = "shop_shifts_ledger_v1_cache";
       const DEFAULT_PIN = "1234";
 
-      const BOX_META = [
-        { key: "phones", label: "صندوق التليفونات" },
-        { key: "accessories", label: "صندوق الإكسسوارات" },
-        { key: "repair", label: "صندوق التصليح" },
-        { key: "karton", label: "الرصيد — الكارتون" },
-        { key: "program", label: "الرصيد — البرنامج (إنتشار)" }
-      ];
+      let dbRef = null;
+      let isApplyingRemoteState = false;
 
       function emptyAmounts() {
         return { phones: 0, accessories: 0, repair: 0, karton: 0, program: 0 };
@@ -1347,48 +1363,119 @@
             expenseNote: ""
           },
           shifts: [],
-          resets: [],
-          firebase: {
-            databaseUrl: "",
-            apiKey: "",
-            enabled: false
-          }
+          resets: []
         };
       }
 
-      let state = loadState();
+      function normalizeState(parsed) {
+        const base = defaultState();
+        if (!parsed || typeof parsed !== "object") return base;
+        return {
+          ...base,
+          ...parsed,
+          ownerPin: String(parsed.ownerPin || DEFAULT_PIN).replace(/\D/g, "") || DEFAULT_PIN,
+          initialOpening: { ...emptyAmounts(), ...(parsed.initialOpening || {}) },
+          currentOpening: { ...emptyAmounts(), ...(parsed.currentOpening || {}) },
+          draft: {
+            ...base.draft,
+            ...(parsed.draft || {}),
+            amounts: { ...emptyAmounts(), ...((parsed.draft && parsed.draft.amounts) || {}) },
+            notes: { phones: "", accessories: "", repair: "", balance: "", ...((parsed.draft && parsed.draft.notes) || {}) }
+          },
+          shifts: Array.isArray(parsed.shifts) ? parsed.shifts : [],
+          resets: Array.isArray(parsed.resets) ? parsed.resets : []
+        };
+      }
+
+      let state = loadLocalState();
       let isOwnerUnlocked = false;
       let activeTab = "shift";
       let modalResolve = null;
 
-      function loadState() {
+      function loadLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          return {
-            ...defaultState(),
-            ...parsed,
-            initialOpening: { ...emptyAmounts(), ...(parsed.initialOpening || {}) },
-            currentOpening: { ...emptyAmounts(), ...(parsed.currentOpening || {}) },
-            draft: {
-              ...defaultState().draft,
-              ...(parsed.draft || {}),
-              amounts: { ...emptyAmounts(), ...((parsed.draft && parsed.draft.amounts) || {}) },
-              notes: { phones: "", accessories: "", repair: "", balance: "", ...((parsed.draft && parsed.draft.notes) || {}) }
-            },
-            firebase: { ...defaultState().firebase, ...(parsed.firebase || {}) }
-          };
+          return normalizeState(JSON.parse(raw));
         } catch (e) {
           return defaultState();
         }
       }
 
-      function saveState() {
+      function saveState(syncCloud = true) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
           showToast("تعذر الحفظ المحلي — تحقق من مساحة المتصفح", "danger");
+        }
+        if (syncCloud && dbRef && !isApplyingRemoteState) {
+          dbRef.set(state).catch(() => {
+            showToast("تعذر المزامنة الفورية مع Firebase — محفوظ محلياً", "warning");
+          });
+        }
+      }
+
+      function setConnectionStatus(connected, text) {
+        const dot = document.getElementById("connDot");
+        const label = document.getElementById("connLabel");
+        dot.classList.toggle("cloud", Boolean(connected));
+        label.textContent = text;
+      }
+
+      function toggleSkeleton(show) {
+        const loader = document.getElementById("skeletonLoader");
+        const activeSec = document.querySelector(".view-section.active");
+        if (show) {
+          loader.style.display = "block";
+          if (activeSec) activeSec.style.display = "none";
+        } else {
+          loader.style.display = "none";
+          if (activeSec) activeSec.style.display = "block";
+        }
+      }
+
+      function initFirebase() {
+        if (!window.firebase) {
+          setConnectionStatus(false, "وضع محلي (تعذر تحميل مكتبة Firebase)");
+          return;
+        }
+        try {
+          const appName = "shop_shifts_ledger_app";
+          const existing = firebase.apps.find((a) => a.name === appName);
+          const app = existing || firebase.initializeApp(firebaseConfig, appName);
+          const db = app.database();
+          dbRef = db.ref(FIREBASE_ISOLATED_PATH);
+
+          toggleSkeleton(true);
+          dbRef.on(
+            "value",
+            (snapshot) => {
+              const val = snapshot.val();
+              isApplyingRemoteState = true;
+              if (val) {
+                state = normalizeState(val);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              } else {
+                dbRef.set(state);
+              }
+              isApplyingRemoteState = false;
+              applyTheme();
+              updateOwnerHeaderUI();
+              syncDraftToUI();
+              if (activeTab === "reports") renderReports();
+              if (activeTab === "history") renderHistory();
+              if (activeTab === "owner" && isOwnerUnlocked) renderOwnerPanel();
+              toggleSkeleton(false);
+              setConnectionStatus(true, "متصل بـ Firebase (معزول)");
+            },
+            () => {
+              toggleSkeleton(false);
+              setConnectionStatus(false, "تخزين محلي نشط");
+            }
+          );
+        } catch (err) {
+          toggleSkeleton(false);
+          setConnectionStatus(false, "تخزين محلي نشط");
         }
       }
 
@@ -1447,7 +1534,7 @@
         }, 2800);
       }
 
-      // Custom Modal (No native alert/confirm/prompt)
+      // Custom Modal
       function openModal({ title, bodyHtml, buttons = [] }) {
         return new Promise((resolve) => {
           modalResolve = resolve;
@@ -1550,14 +1637,14 @@
         btn.addEventListener("click", () => setTab(btn.dataset.tab, true));
       });
 
-      // Theme Toggle (Light / Dark)
+      // Theme Toggle
       function applyTheme() {
         document.documentElement.setAttribute("data-theme", state.theme);
         const isDark = state.theme === "dark";
         document.getElementById("themeText").textContent = isDark ? "نهاري" : "ليلي";
         document.getElementById("themeIcon").innerHTML = isDark
-          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
-          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+          ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+          : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       }
 
       document.getElementById("themeToggleBtn").addEventListener("click", () => {
@@ -1566,7 +1653,7 @@
         applyTheme();
       });
 
-      // Owner Auth & Quick Lock
+      // Owner Auth (Numeric keyboard only) & Quick Lock
       function updateOwnerHeaderUI() {
         const badge = document.getElementById("activeOwnerBadge");
         const btn = document.getElementById("ownerActionBtn");
@@ -1577,14 +1664,14 @@
           badge.textContent = "وضع المالك (مفتوح)";
           text.textContent = "قفل الإدارة";
           btn.className = "btn btn-sm btn-danger";
-          icon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
           document.getElementById("ownerLockedCard").style.display = "none";
           document.getElementById("ownerUnlockedContent").style.display = "block";
         } else {
           badge.textContent = "وضع العامل";
           text.textContent = "دخول المالك";
           btn.className = "btn btn-sm btn-warning";
-          icon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
           document.getElementById("ownerLockedCard").style.display = "block";
           document.getElementById("ownerUnlockedContent").style.display = "none";
         }
@@ -1592,11 +1679,12 @@
 
       async function promptOwnerPin() {
         const pin = await openModal({
-          title: "تحقق رمز المالك",
+          title: "تحقق رمز المالك (أرقام فقط)",
           bodyHtml: `
             <div class="field-group">
-              <label class="field-label" for="modalPinInput">أدخل رمز الإدارة الخاص بالمالك</label>
-              <input type="password" class="input" id="modalPinInput" placeholder="رمز الدخول..." autocomplete="off" />
+              <label class="field-label" for="modalPinInput">أدخل رمز الإدارة الرقمي</label>
+              <span class="field-hint">(الكيبورد مخصص للأرقام فقط)</span>
+              <input type="password" inputmode="numeric" pattern="[0-9]*" class="input money" id="modalPinInput" placeholder="••••" autocomplete="off" />
             </div>
           `,
           buttons: [
@@ -1608,6 +1696,16 @@
             }
           ]
         });
+
+        setTimeout(() => {
+          const el = document.getElementById("modalPinInput");
+          if (el) {
+            el.addEventListener("input", () => {
+              el.value = el.value.replace(/\D/g, "");
+            });
+            el.focus();
+          }
+        }, 50);
 
         if (pin === null) return false;
         if (pin === state.ownerPin) {
@@ -1695,7 +1793,7 @@
 
       function computeDeltas(closingAmounts, expenseAmt) {
         const op = state.currentOpening;
-        const phonesDelta = (closingAmounts.phones - op.phones) + (closingAmounts.phones > 0 || op.phones > 0 ? 0 : 0);
+        const phonesDelta = closingAmounts.phones - op.phones;
         const accessoriesDelta = closingAmounts.accessories - op.accessories;
         const repairDelta = closingAmounts.repair - op.repair;
 
@@ -1703,7 +1801,6 @@
         const closeBal = combinedBalance(closingAmounts);
         const balanceDelta = closeBal - openBal;
 
-        // Expenses recorded during shift are added back to movement so logged expenses don't show as loss
         const rawSumDelta = phonesDelta + accessoriesDelta + repairDelta + balanceDelta;
         const adjustedTotalDelta = rawSumDelta + (expenseAmt || 0);
 
@@ -1752,7 +1849,6 @@
         totalEl.textContent = (deltas.totalWithExpenses > 0 ? "+" : "") + formatMoney(deltas.totalWithExpenses);
         totalEl.className = "kpi-value " + (deltas.totalWithExpenses > 0 ? "pos-num" : deltas.totalWithExpenses < 0 ? "neg-num" : "");
 
-        // Box hints & badges
         document.getElementById("openPhonesHint").textContent = `الاستلام: ${formatMoney(op.phones)}`;
         document.getElementById("openAccessoriesHint").textContent = `الاستلام: ${formatMoney(op.accessories)}`;
         document.getElementById("openRepairHint").textContent = `الاستلام: ${formatMoney(op.repair)}`;
@@ -1767,7 +1863,6 @@
         styleDeltaBadge(document.getElementById("deltaRepairBadge"), deltas.repair);
         styleDeltaBadge(document.getElementById("deltaBalanceBadge"), deltas.balance);
 
-        // Handover Card UI
         const hBadge = document.getElementById("handoverStatusBadge");
         const hDetails = document.getElementById("handoverDetails");
         if (state.handoverConfirmed) {
@@ -1825,7 +1920,7 @@
       document.getElementById("clearDraftBtn").addEventListener("click", async () => {
         const ok = await openModal({
           title: "مسح حقول الشفت الحالي",
-          bodyHtml: `<p style="margin:0; color:var(--text-muted);">هل تريد تفريغ الحقول المدخلة في الشفت الحالي؟ لن يتأثر سجل الشفتات المختومة.</p>`,
+          bodyHtml: `<p style="margin:0; color:var(--text-muted); font-size:0.95rem;">هل تريد تفريغ الحقول المدخلة في الشفت الحالي؟ لن يتأثر سجل الشفتات المختومة.</p>`,
           buttons: [
             { label: "إلغاء", className: "btn-ghost", value: false },
             { label: "تفريغ الحقول", className: "btn-danger", value: true }
@@ -1857,7 +1952,8 @@
           title: "تسجيل ملاحظة أو فرق عند الاستلام",
           bodyHtml: `
             <div class="field-group">
-              <label class="field-label" for="handoverNoteInput">اكتب تفاصيل الفرق أو الملاحظة عند استلام المحل</label>
+              <label class="field-label" for="handoverNoteInput">تفاصيل الفرق أو الملاحظة عند الاستلام</label>
+              <span class="field-hint">(اكتب شنو الفرق أو النقص اللي شفته أول ما استلمت المحل)</span>
               <textarea class="textarea" id="handoverNoteInput" placeholder="مثال: نقص في صندوق الإكسسوارات 15,000 عند الاستلام...">${escapeHtml(state.handoverNote || "")}</textarea>
             </div>
           `,
@@ -1884,13 +1980,14 @@
         const finalNote = await openModal({
           title: `ختم وإغلاق الشفت (${shiftLabel})`,
           bodyHtml: `
-            <div class="mini-stat-bar" style="margin-bottom: 12px;">
+            <div class="mini-stat-bar" style="margin-bottom: 14px;">
               <span><strong>العامل:</strong> ${escapeHtml(d.workerName || "غير محدد")}</span>
               <span><strong>التاريخ:</strong> ${escapeHtml(d.date)}</span>
               <span><strong>الزيادة الإجمالية:</strong> <strong class="${deltas.totalWithExpenses < 0 ? "neg-num" : "pos-num"}">${formatMoney(deltas.totalWithExpenses)}</strong></span>
             </div>
             <div class="field-group">
-              <label class="field-label" for="closingGeneralNoteInput">هل توجد أي ملاحظة عامة أو مشكلة صارت اليوم؟ (اختياري)</label>
+              <label class="field-label" for="closingGeneralNoteInput">هل توجد أي ملاحظة عامة أو مشكلة صارت اليوم؟</label>
+              <span class="field-hint">(اكتب أي مشكلة أو ملاحظة مهمة للمالك قبل الختم، أو اتركها فارغة)</span>
               <textarea class="textarea" id="closingGeneralNoteInput" placeholder="اكتب أي ملاحظة عامة عن اليوم أو مشاكل أو أمور مهمة للمالك..."></textarea>
             </div>
           `,
@@ -1925,14 +2022,12 @@
 
         state.shifts.unshift(record);
 
-        // Next opening becomes this shift's closing
         state.currentOpening = { ...d.amounts };
         state.openingSourceLabel = `ختم شفت ${shiftLabel} (${record.workerName}) — ${record.date}`;
         state.openingTimestamp = `${record.date} ${record.time}`;
         state.handoverConfirmed = false;
         state.handoverNote = "";
 
-        // Reset draft closing fields for next shift
         state.draft = {
           shiftType: d.shiftType === "morning" ? "night" : "morning",
           workerName: d.workerName,
@@ -1948,7 +2043,7 @@
         showToast(`تم ختم الشفت ال${shiftLabel} وحفظه في السجل`, "success");
       });
 
-      // Reports Generation (3 Templates + Unified Day Report)
+      // Reports Generation
       function getLatestShift() {
         return state.shifts.length > 0 ? state.shifts[0] : null;
       }
@@ -1969,7 +2064,6 @@
         const dBal = combinedBalance(cl) - combinedBalance(op);
         const dTotal = dPhones + dAcc + dRep + dBal + (expAmt || 0);
 
-        // Template 1: Full
         const fullText = [
           `📋 جرد شامل لليوم`,
           metaInfo,
@@ -1985,7 +2079,6 @@
           latest && latest.generalNote ? `📝 ملاحظة عامة: ${latest.generalNote}` : ""
         ].filter(Boolean).join("\n");
 
-        // Template 2: Totals Only
         const totalsText = [
           `💰 المبالغ الكلية المتبقية بالمحل`,
           metaInfo,
@@ -2000,7 +2093,6 @@
           `المجموع الكلي المتبقي: ${formatMoney(totalAll(cl))}`
         ].join("\n");
 
-        // Template 3: Opening, Closing, Delta
         const deltaText = [
           `📊 جرد الفتح والتعزيل وفرق الزيادة`,
           metaInfo,
@@ -2159,7 +2251,7 @@
             <tr>
               <td>
                 <strong>${escapeHtml(s.date)}</strong><br/>
-                <span style="color:var(--text-muted); font-size:0.78rem;">${escapeHtml(s.time)}</span>
+                <span style="color:var(--text-muted); font-size:0.84rem;">${escapeHtml(s.time)}</span>
               </td>
               <td>
                 <span class="badge ${s.shiftType === "morning" ? "badge-warning" : "badge-info"}">
@@ -2170,7 +2262,7 @@
               <td><strong>${formatMoney(totalAll(s.closing))}</strong></td>
               <td>كارتون: ${formatMoney(s.closing.karton)}<br/>برنامج: ${formatMoney(s.closing.program)}</td>
               <td class="${deltaVal < 0 ? "neg-num" : "pos-num"}">${deltaVal > 0 ? "+" : ""}${formatMoney(deltaVal)}</td>
-              <td style="max-width: 260px; font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(notesSummary || "لا توجد ملاحظات")}</td>
+              <td style="max-width: 280px; font-size: 0.88rem; color: var(--text-muted);">${escapeHtml(notesSummary || "لا توجد ملاحظات")}</td>
             </tr>
           `;
         }).join("");
@@ -2207,7 +2299,6 @@
       function renderOwnerPanel() {
         if (!isOwnerUnlocked) return;
 
-        // Alerts
         const alerts = [];
         state.shifts.forEach((s) => {
           if (s.handoverNote) {
@@ -2233,13 +2324,12 @@
             <div class="mini-stat-bar" style="margin-bottom: 8px; border-color: rgba(239,68,68,0.35); background: var(--danger-soft);">
               <div>
                 <strong style="color: var(--danger);">${escapeHtml(a.title)}</strong><br/>
-                <span style="font-size: 0.82rem;">${escapeHtml(a.detail)}</span>
+                <span style="font-size: 0.88rem;">${escapeHtml(a.detail)}</span>
               </div>
             </div>
           `).join("");
         }
 
-        // Editable History Table
         const ownerHist = document.getElementById("ownerHistoryContainer");
         if (state.shifts.length === 0) {
           ownerHist.innerHTML = `<div class="empty-state"><p>لا توجد شفتات لتعديلها.</p></div>`;
@@ -2260,7 +2350,7 @@
                 <tbody>
                   ${state.shifts.map((s) => `
                     <tr>
-                      <td>${escapeHtml(s.date)} <span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(s.time)}</span></td>
+                      <td>${escapeHtml(s.date)} <span style="color:var(--text-muted);font-size:0.84rem;">${escapeHtml(s.time)}</span></td>
                       <td>${s.shiftType === "morning" ? "صباحي" : "ليلي"}</td>
                       <td>${escapeHtml(s.workerName)}</td>
                       <td><strong>${formatMoney(totalAll(s.closing))}</strong></td>
@@ -2276,11 +2366,6 @@
             </div>
           `;
         }
-
-        // Firebase fields
-        document.getElementById("fbDatabaseUrl").value = state.firebase.databaseUrl || "";
-        document.getElementById("fbApiKey").value = state.firebase.apiKey || "";
-        document.getElementById("fbStatusBadge").textContent = state.firebase.enabled ? "إعدادات Firebase محفوظة" : "وضع محلي حالياً";
       }
 
       // Edit Shift Modal (Owner)
@@ -2319,31 +2404,31 @@
             <div class="two-col-mini" style="margin-bottom: 10px;">
               <div class="field-group">
                 <label class="field-label">التليفونات</label>
-                <input type="text" class="input money" id="edPhones" value="${formatMoney(s.closing.phones)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edPhones" value="${formatMoney(s.closing.phones)}" />
               </div>
               <div class="field-group">
                 <label class="field-label">الإكسسوارات</label>
-                <input type="text" class="input money" id="edAcc" value="${formatMoney(s.closing.accessories)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edAcc" value="${formatMoney(s.closing.accessories)}" />
               </div>
             </div>
             <div class="two-col-mini" style="margin-bottom: 10px;">
               <div class="field-group">
                 <label class="field-label">التصليح</label>
-                <input type="text" class="input money" id="edRep" value="${formatMoney(s.closing.repair)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edRep" value="${formatMoney(s.closing.repair)}" />
               </div>
               <div class="field-group">
                 <label class="field-label">المصاريف</label>
-                <input type="text" class="input money" id="edExp" value="${formatMoney(s.expenseAmount)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edExp" value="${formatMoney(s.expenseAmount)}" />
               </div>
             </div>
             <div class="two-col-mini" style="margin-bottom: 10px;">
               <div class="field-group">
                 <label class="field-label">الرصيد — الكارتون</label>
-                <input type="text" class="input money" id="edKarton" value="${formatMoney(s.closing.karton)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edKarton" value="${formatMoney(s.closing.karton)}" />
               </div>
               <div class="field-group">
                 <label class="field-label">الرصيد — البرنامج</label>
-                <input type="text" class="input money" id="edProg" value="${formatMoney(s.closing.program)}" />
+                <input type="text" inputmode="numeric" class="input money" id="edProg" value="${formatMoney(s.closing.program)}" />
               </div>
             </div>
             <div class="field-group">
@@ -2415,7 +2500,7 @@
         if (!isOwnerUnlocked) return;
         const ok = await openModal({
           title: "حذف سجل شفت",
-          bodyHtml: `<p style="margin:0; color:var(--text-muted);">هل أنت متأكد من حذف هذا السجل نهائياً؟</p>`,
+          bodyHtml: `<p style="margin:0; color:var(--text-muted); font-size:0.95rem;">هل أنت متأكد من حذف هذا السجل نهائياً؟</p>`,
           buttons: [
             { label: "إلغاء", className: "btn-ghost", value: false },
             { label: "تأكيد الحذف", className: "btn-danger", value: true }
@@ -2436,30 +2521,30 @@
         const res = await openModal({
           title: "ضبط الرصيد الافتتاحي الأول للمحل",
           bodyHtml: `
-            <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">أدخل المبالغ الموجودة في كل صندوق عند بدء العمل لأول مرة.</p>
+            <p class="field-hint" style="margin:0 0 12px;">(أدخل المبالغ الموجودة في كل صندوق عند بدء العمل لأول مرة)</p>
             <div class="two-col-mini" style="margin-bottom: 10px;">
               <div class="field-group">
                 <label class="field-label">صندوق التليفونات</label>
-                <input type="text" class="input money" id="initPhones" value="${formatMoney(op.phones)}" />
+                <input type="text" inputmode="numeric" class="input money" id="initPhones" value="${formatMoney(op.phones)}" />
               </div>
               <div class="field-group">
                 <label class="field-label">صندوق الإكسسوارات</label>
-                <input type="text" class="input money" id="initAcc" value="${formatMoney(op.accessories)}" />
+                <input type="text" inputmode="numeric" class="input money" id="initAcc" value="${formatMoney(op.accessories)}" />
               </div>
             </div>
             <div class="two-col-mini" style="margin-bottom: 10px;">
               <div class="field-group">
                 <label class="field-label">صندوق التصليح</label>
-                <input type="text" class="input money" id="initRep" value="${formatMoney(op.repair)}" />
+                <input type="text" inputmode="numeric" class="input money" id="initRep" value="${formatMoney(op.repair)}" />
               </div>
               <div class="field-group">
                 <label class="field-label">الرصيد — الكارتون</label>
-                <input type="text" class="input money" id="initKarton" value="${formatMoney(op.karton)}" />
+                <input type="text" inputmode="numeric" class="input money" id="initKarton" value="${formatMoney(op.karton)}" />
               </div>
             </div>
             <div class="field-group">
               <label class="field-label">الرصيد — البرنامج (إنتشار)</label>
-              <input type="text" class="input money" id="initProg" value="${formatMoney(op.program)}" />
+              <input type="text" inputmode="numeric" class="input money" id="initProg" value="${formatMoney(op.program)}" />
             </div>
           `,
           buttons: [
@@ -2496,8 +2581,8 @@
         const resetCfg = await openModal({
           title: "تصفير / سحب أرباح (جزئي أو كلي)",
           bodyHtml: `
-            <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">
-              يمكنك تصفير صندوق محدد (مثلاً سحب فلوس التليفونات كلها للتسويق) أو تصفير كافة الصناديق.
+            <p class="field-hint" style="margin:0 0 12px;">
+              (يمكنك تصفير صندوق محدد مثلاً سحب فلوس التليفونات للتسويق أو تصفير كافة الصناديق)
             </p>
             <div class="field-group" style="margin-bottom: 10px;">
               <label class="field-label" for="resetTargetSelect">اختر الصندوق المراد تصفيره</label>
@@ -2511,7 +2596,8 @@
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="resetNoteInput">ملاحظة السحب / التصفير (اختياري)</label>
+              <label class="field-label" for="resetNoteInput">ملاحظة السحب / التصفير</label>
+              <span class="field-hint">(اكتب سبب السحب أو التصفير للرجوع إليه لاحقاً)</span>
               <input type="text" class="input" id="resetNoteInput" placeholder="مثال: سحب مبالغ التليفونات للتسويق..." />
             </div>
           `,
@@ -2578,7 +2664,7 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            state = { ...defaultState(), ...parsed };
+            state = normalizeState(parsed);
             saveState();
             applyTheme();
             updateOwnerHeaderUI();
@@ -2593,49 +2679,21 @@
         e.target.value = "";
       });
 
-      // Firebase Config Save & Skeleton Preview
-      document.getElementById("saveFirebaseConfigBtn").addEventListener("click", () => {
-        const dbUrl = document.getElementById("fbDatabaseUrl").value.trim();
-        const apiKey = document.getElementById("fbApiKey").value.trim();
-        state.firebase = {
-          databaseUrl: dbUrl,
-          apiKey: apiKey,
-          enabled: Boolean(dbUrl)
-        };
-        saveState();
-        document.getElementById("fbStatusBadge").textContent = state.firebase.enabled ? "إعدادات Firebase محفوظة" : "وضع محلي حالياً";
-        document.getElementById("connDot").classList.toggle("cloud", state.firebase.enabled);
-        document.getElementById("connLabel").textContent = state.firebase.enabled ? "إعدادات Firebase جاهزة" : "تخزين محلي نشط";
-        showToast("تم حفظ بيانات الربط السحابي", "success");
+      // Update Owner PIN (Digits only)
+      const pinInputEl = document.getElementById("newOwnerPinInput");
+      pinInputEl.addEventListener("input", () => {
+        pinInputEl.value = pinInputEl.value.replace(/\D/g, "");
       });
 
-      function showSkeletonPreview(durationMs = 900) {
-        const loader = document.getElementById("skeletonLoader");
-        const activeSec = document.querySelector(".view-section.active");
-        loader.style.display = "block";
-        if (activeSec) activeSec.style.display = "none";
-
-        setTimeout(() => {
-          loader.style.display = "none";
-          if (activeSec) activeSec.style.display = "block";
-        }, durationMs);
-      }
-
-      document.getElementById("testSkeletonSyncBtn").addEventListener("click", () => {
-        showSkeletonPreview(1000);
-        showToast("معاينة تحميل الظل (Skeleton)", "info");
-      });
-
-      // Update Owner PIN
       document.getElementById("updateOwnerPinBtn").addEventListener("click", () => {
         if (!isOwnerUnlocked) return;
-        const nextPin = document.getElementById("newOwnerPinInput").value.trim();
+        const nextPin = pinInputEl.value.trim().replace(/\D/g, "");
         if (nextPin.length < 4) {
-          showToast("الرمز يجب أن يكون 4 أحرف أو أرقام على الأقل", "warning");
+          showToast("الرمز يجب أن يكون 4 أرقام على الأقل", "warning");
           return;
         }
         state.ownerPin = nextPin;
-        document.getElementById("newOwnerPinInput").value = "";
+        pinInputEl.value = "";
         saveState();
         showToast("تم تحديث رمز دخول المالك", "success");
       });
@@ -2648,10 +2706,7 @@
       applyTheme();
       updateOwnerHeaderUI();
       syncDraftToUI();
-      if (state.firebase.enabled) {
-        document.getElementById("connDot").classList.add("cloud");
-        document.getElementById("connLabel").textContent = "إعدادات Firebase جاهزة";
-      }
+      initFirebase();
     })();
   </script>
 </body>
