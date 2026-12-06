@@ -1,122 +1,2658 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إدارة مركز الراشد</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --bg-dark: #0f172a;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نظام جرد المحل — إدارة الشفتات والصناديق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Cairo', system-ui, -apple-system, sans-serif;
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        body {
-            margin: 0; padding: 0;
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg-dark);
-            color: white;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    [data-theme="dark"] {
+      --bg-app: #0b0f17;
+      --bg-elevated: #121826;
+      --bg-card: #161f30;
+      --bg-card-hover: #1b263b;
+      --bg-input: #0e1420;
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow-3d: 0 10px 24px -6px rgba(0, 0, 0, 0.55), 0 2px 0 0 rgba(255, 255, 255, 0.05) inset, 0 -2px 0 0 rgba(0, 0, 0, 0.45) inset;
+      --shadow-btn-3d: 0 4px 0 0 rgba(15, 23, 42, 0.85), 0 8px 16px -4px rgba(0, 0, 0, 0.45);
+      --skeleton-base: #192234;
+      --skeleton-shine: #24314a;
+      --overlay-bg: rgba(4, 7, 13, 0.72);
+    }
 
-        /* شاشة التحميل */
-        #loader-wrapper {
-            position: fixed;
-            inset: 0;
-            background: #0f172a;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: all 0.8s ease;
-        }
+    [data-theme="light"] {
+      --bg-app: #f3f6fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-subtle: rgba(15, 23, 42, 0.035);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow-3d: 0 10px 22px -8px rgba(15, 23, 42, 0.12), 0 2px 0 0 rgba(255, 255, 255, 0.9) inset, 0 -2px 0 0 rgba(15, 23, 42, 0.06) inset;
+      --shadow-btn-3d: 0 3px 0 0 rgba(15, 23, 42, 0.14), 0 6px 12px -4px rgba(15, 23, 42, 0.14);
+      --skeleton-base: #e2e8f0;
+      --skeleton-shine: #f1f5f9;
+      --overlay-bg: rgba(15, 23, 42, 0.45);
+    }
 
-        .orb-canvas {
-            position: relative; width: 150px; height: 150px;
-            display: flex; align-items: center; justify-content: center;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .ring {
-            position: absolute; width: 100%; height: 100%;
-            border: 2px solid transparent; border-top: 2px solid var(--primary);
-            border-radius: 50%; animation: rotate 2s linear infinite;
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color var(--transition-med), color var(--transition-med);
+      font-variant-numeric: tabular-nums;
+    }
 
-        .ring:nth-child(2) {
-            width: 80%; height: 80%; border-top-color: var(--secondary);
-            animation-duration: 1.5s; animation-direction: reverse;
-        }
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .core { width: 20px; height: 20px; background: white; border-radius: 50%; box-shadow: 0 0 20px white; }
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
 
-        @keyframes rotate { to { transform: rotate(360deg); } }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-        /* المحتوى */
-        #main-ui { opacity: 0; transform: translateY(30px); transition: 1s ease-out; text-align: center; }
-        .show-ui { opacity: 1 !important; transform: translateY(0) !important; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .glass-card {
-            background: var(--glass-bg); backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border); border-radius: 35px;
-            padding: 40px; width: 320px; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-        }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, var(--accent), #1d4ed8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-btn-3d);
+      flex-shrink: 0;
+    }
 
-        .nav-button {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 18px; margin-bottom: 15px; background: rgba(255,255,255,0.05);
-            border: 1px solid var(--glass-border); border-radius: 20px;
-            color: white; text-decoration: none; transition: 0.4s;
-        }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
 
-        .nav-button:hover { background: var(--primary); transform: translateX(-5px); }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .logo-glow img { width: 100px; border-radius: 20px; margin-bottom: 20px; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
 
-        .fade-out { opacity: 0; visibility: hidden; }
-    </style>
+    .status-dot.cloud {
+      background: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & 3D Touch */
+    .btn {
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn-3d);
+      transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 rgba(0,0,0,0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, var(--accent-hover), var(--accent-hover));
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-warning {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #ef4444, #dc2626);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn svg, .nav-tab svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-strip {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--bg-elevated);
+      padding: 7px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-3d);
+    }
+
+    .nav-tab {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(59, 130, 246, 0.28);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+    }
+
+    /* Main Container */
+    .main-content {
+      max-width: 1280px;
+      width: 100%;
+      margin: 18px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlideIn var(--transition-med) both;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 3D Cards */
+    .card-3d {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-3d);
+      padding: 20px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .card-3d:hover {
+      border-color: var(--border-strong);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* KPI / Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-3d);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+    }
+
+    /* Form & Box Grid (Desktop-first + Mobile clean) */
+    .shift-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .box-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-3d);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .box-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .box-card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-info { background: var(--accent-soft); color: var(--accent); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .input.money {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .two-col-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pos-num { color: var(--success); font-weight: 800; }
+    .neg-num { color: var(--danger); font-weight: 800; }
+    .neu-num { color: var(--text-muted); font-weight: 700; }
+
+    /* Shift Type Segmented Control */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .seg-btn {
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Tables & History */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    /* Copy / Reports Cards */
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .report-preview {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      color: var(--text-main);
+      max-height: 240px;
+      overflow-y: auto;
+      margin: 10px 0 12px;
+      line-height: 1.6;
+    }
+
+    /* Skeleton / Ghost Loading */
+    .skeleton {
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.35s infinite ease-in-out;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-box {
+      height: 170px;
+      border-radius: var(--radius-xl);
+    }
+
+    .skeleton-line {
+      height: 16px;
+      margin-bottom: 10px;
+    }
+
+    /* Custom Modal (No native browser popups) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), var(--shadow-3d);
+      padding: 22px;
+      transform: scale(0.95) translateY(10px);
+      transition: transform var(--transition-med);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-3d);
+      animation: toastIn var(--transition-med) both;
+    }
+
+    .toast.success { border-right-color: var(--success); }
+    .toast.danger { border-right-color: var(--danger); }
+    .toast.warning { border-right-color: var(--warning); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reports-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .boxes-grid { grid-template-columns: 1fr; }
+      .shift-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .topbar-inner { padding: 10px 14px; }
+      .nav-strip, .main-content { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .two-col-mini { grid-template-columns: 1fr; }
+      .btn { padding: 8px 11px; font-size: 0.82rem; }
+    }
+  </style>
 </head>
 <body>
-
-    <div id="loader-wrapper">
-        <div class="orb-canvas">
-            <div class="ring"></div>
-            <div class="ring"></div>
-            <div class="core"></div>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">نظام جرد المحل</h1>
+            <div class="brand-sub">
+              <span class="status-dot" id="connDot"></span>
+              <span id="connLabel">تخزين محلي نشط</span>
+              <span>•</span>
+              <span id="activeOwnerBadge">وضع العامل</span>
+            </div>
+          </div>
         </div>
-        <h2 style="margin-top:20px">نظام إدارة المحل</h2>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm" id="themeToggleBtn" title="تبديل الوضع النهاري والليلي">
+            <span id="themeIcon"></span>
+            <span id="themeText">نهاري</span>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-warning" id="ownerActionBtn">
+            <span id="ownerBtnIcon"></span>
+            <span id="ownerBtnText">دخول المالك</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-strip">
+      <nav class="nav-tabs" aria-label="أقسام النظام">
+        <button type="button" class="nav-tab active" data-tab="shift" id="tab-shift">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>جرد الشفت</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="reports" id="tab-reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>الجرد والنسخ</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="history" id="tab-history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>سجل الشفتات</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="owner" id="tab-owner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>إدارة المالك</span>
+        </button>
+      </nav>
     </div>
 
-    <main id="main-ui">
-        <header class="logo-glow">
-            <img src="https://image2url.com/r2/default/images/1770819707908-9d1493d6-222f-4a2c-a3bb-db934121cb1e.png">
-            <h1>مركز الراشد</h1>
-        </header>
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Skeleton Placeholder (Shown during initial/cloud loading) -->
+      <div id="skeletonLoader" style="display: none;">
+        <div class="kpi-grid">
+          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
+          <div class="skeleton" style="height: 98px; border-radius: 15px;"></div>
+        </div>
+        <div class="boxes-grid">
+          <div class="skeleton skeleton-box"></div>
+          <div class="skeleton skeleton-box"></div>
+          <div class="skeleton skeleton-box"></div>
+          <div class="skeleton skeleton-box"></div>
+        </div>
+      </div>
 
-        <section class="glass-card">
-            <a href="https://zaidon11.github.io/FinalV18/FinalV18" class="nav-button">
-                <span>📦 نظام المخزن</span><span>←</span>
-            </a>
-            <a href="https://zaidon11.github.io/Rstore" class="nav-button">
-                <span>💰 نظام الأقساط</span><span>←</span>
-            </a>
-        </section>
+      <!-- 1. SHIFT WORKSPACE (WORKER VIEW) -->
+      <section class="view-section active" id="view-shift">
+        <!-- Live Summary Bar -->
+        <div class="kpi-grid" id="workerKpiGrid">
+          <div class="kpi-box">
+            <div class="kpi-label">
+              <span>رصيد بداية / استلام الشفت</span>
+              <span class="badge badge-info" id="openingSourceBadge">افتتاحي</span>
+            </div>
+            <div class="kpi-value" id="kpiOpeningTotal">0</div>
+            <div class="kpi-sub" id="kpiOpeningTime">بانتظار التأكيد</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">
+              <span>الموجود الحالي بالمحل</span>
+              <span class="badge badge-success">الإغلاق</span>
+            </div>
+            <div class="kpi-value" id="kpiClosingTotal">0</div>
+            <div class="kpi-sub" id="kpiClosingBoxesSub">يشمل الكارتون والبرنامج</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">
+              <span>المصاريف المسجلة بالشفت</span>
+              <span class="badge badge-warning">صرفيات</span>
+            </div>
+            <div class="kpi-value" id="kpiExpensesTotal">0</div>
+            <div class="kpi-sub" id="kpiExpensesReasonSub">لا توجد مصاريف مسجلة</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">
+              <span>زيادة الصندوق (الحركة)</span>
+              <span class="badge badge-info" id="kpiDeltaBadge">تلقائي</span>
+            </div>
+            <div class="kpi-value" id="kpiDeltaTotal">0</div>
+            <div class="kpi-sub">بعد إضافة المصاريف المسجلة</div>
+          </div>
+        </div>
+
+        <!-- Handover / Reception Banner -->
+        <div class="card-3d" style="margin-bottom: 18px;" id="handoverCard">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <div>
+              <h2 class="section-title">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+                <span>استلام ومطابقة بداية الشفت</span>
+              </h2>
+              <p class="section-desc" id="handoverDesc">يتحقق العامل من مبالغ المحل عند الفتح مقارنة بآخر جرد مختوم.</p>
+            </div>
+            <div id="handoverStatusBadge"></div>
+          </div>
+          <div id="handoverDetails" class="mini-stat-bar" style="margin-bottom: 12px;"></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="handoverActions">
+            <button type="button" class="btn btn-success btn-sm" id="confirmHandoverBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>تأكيد الاستلام (مطابق)</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reportHandoverDiffBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>تسجيل ملاحظة / فرق استلام</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shift Info -->
+        <div class="card-3d" style="margin-bottom: 18px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">بيانات الشفت الحالي</h2>
+              <p class="section-desc">اختر نوع الشفت (صباحي أو ليلي) واكتب اسم العامل قبل إدخال المبالغ.</p>
+            </div>
+          </div>
+
+          <div class="shift-meta-grid">
+            <div class="field-group">
+              <label class="field-label">نوع الشفت</label>
+              <div class="seg-group" role="group" aria-label="نوع الشفت">
+                <button type="button" class="seg-btn active" data-shift-type="morning" id="shiftTypeMorning">شفت صباحي</button>
+                <button type="button" class="seg-btn" data-shift-type="night" id="shiftTypeNight">شفت ليلي</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="workerNameInput">اسم العامل</label>
+              <input type="text" class="input" id="workerNameInput" placeholder="مثال: علي / حسين..." />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="shiftDateInput">تاريخ الشفت</label>
+              <input type="date" class="input" id="shiftDateInput" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Income Sources Grid -->
+        <div class="boxes-grid">
+          <!-- 1. Phones -->
+          <div class="box-card">
+            <div class="box-card-header">
+              <h3 class="box-card-title">
+                <span class="badge badge-info">1</span>
+                <span>صندوق التليفونات (جديد / أقساط)</span>
+              </h3>
+              <span class="badge badge-success" id="deltaPhonesBadge">زيادة: 0</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="valPhones">
+                <span>المبلغ الحالي بالصندوق</span>
+                <span id="openPhonesHint">الاستلام: 0</span>
+              </label>
+              <input type="text" inputmode="numeric" class="input money box-money-input" data-box="phones" id="valPhones" placeholder="0" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="notePhones">ملاحظة التليفونات (بيع نقد / تسديد قسط / تفاصيل)</label>
+              <input type="text" class="input" id="notePhones" placeholder="مثال: تسديد قسط 50,000 أو بيع جهاز..." />
+            </div>
+          </div>
+
+          <!-- 2. Accessories -->
+          <div class="box-card">
+            <div class="box-card-header">
+              <h3 class="box-card-title">
+                <span class="badge badge-info">2</span>
+                <span>صندوق الإكسسوارات اليومي</span>
+              </h3>
+              <span class="badge badge-success" id="deltaAccessoriesBadge">زيادة: 0</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="valAccessories">
+                <span>المبلغ الحالي بالصندوق</span>
+                <span id="openAccessoriesHint">الاستلام: 0</span>
+              </label>
+              <input type="text" inputmode="numeric" class="input money box-money-input" data-box="accessories" id="valAccessories" placeholder="0" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="noteAccessories">ملاحظة الإكسسوارات</label>
+              <input type="text" class="input" id="noteAccessories" placeholder="مثال: شاحنات، كفرات، سماعات..." />
+            </div>
+          </div>
+
+          <!-- 3. Repair -->
+          <div class="box-card">
+            <div class="box-card-header">
+              <h3 class="box-card-title">
+                <span class="badge badge-info">3</span>
+                <span>صندوق التصليح</span>
+              </h3>
+              <span class="badge badge-success" id="deltaRepairBadge">زيادة: 0</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="valRepair">
+                <span>المبلغ الحالي بالصندوق</span>
+                <span id="openRepairHint">الاستلام: 0</span>
+              </label>
+              <input type="text" inputmode="numeric" class="input money box-money-input" data-box="repair" id="valRepair" placeholder="0" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="noteRepair">ملاحظة التصليح</label>
+              <input type="text" class="input" id="noteRepair" placeholder="مثال: تبديل شاشة، سوفت وير، سوكت..." />
+            </div>
+          </div>
+
+          <!-- 4. Balance (Karton + Program) -->
+          <div class="box-card">
+            <div class="box-card-header">
+              <h3 class="box-card-title">
+                <span class="badge badge-info">4</span>
+                <span>صندوق الرصيد (الكارتون + البرنامج)</span>
+              </h3>
+              <span class="badge badge-success" id="deltaBalanceBadge">زيادة: 0</span>
+            </div>
+
+            <div class="two-col-mini">
+              <div class="field-group">
+                <label class="field-label" for="valKarton">
+                  <span>الكارتون (نقد الرصيد)</span>
+                  <span id="openKartonHint">0</span>
+                </label>
+                <input type="text" inputmode="numeric" class="input money box-money-input" data-box="karton" id="valKarton" placeholder="0" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="valProgram">
+                  <span>البرنامج (إنتشار)</span>
+                  <span id="openProgramHint">0</span>
+                </label>
+                <input type="text" inputmode="numeric" class="input money box-money-input" data-box="program" id="valProgram" placeholder="0" />
+              </div>
+            </div>
+
+            <div class="mini-stat-bar">
+              <span>إجمالي الرصيد الآن (كارتون + برنامج):</span>
+              <strong id="currentCombinedBalance">0</strong>
+              <span id="openCombinedBalanceHint" style="color: var(--text-muted);">بداية الشفت: 0</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="noteBalance">ملاحظة الرصيد</label>
+              <input type="text" class="input" id="noteBalance" placeholder="مثال: حركة كارتات وبيع رصيد..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses & Seal Action -->
+        <div class="card-3d">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">المصاريف / المسحوبات وختم الشفت</h2>
+              <p class="section-desc">سجّل أي صرف أو سحب من الصندوق خلال الشفت حتى يُحسب ضمن الحركة ولا يظهر كعجز.</p>
+            </div>
+          </div>
+
+          <div class="two-col-mini" style="margin-bottom: 16px;">
+            <div class="field-group">
+              <label class="field-label" for="valExpense">مبلغ المصاريف / المسحوبات</label>
+              <input type="text" inputmode="numeric" class="input money" id="valExpense" placeholder="0" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="noteExpense">سبب الصرف أو السحب</label>
+              <input type="text" class="input" id="noteExpense" placeholder="مثال: ريوك، غداء، شراء غرض للمحل..." />
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div class="btn-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="saveDraftBtn">حفظ مسودة حالية</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearDraftBtn">مسح الحقول</button>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="openSealModalBtn" style="padding: 11px 22px; font-size: 0.95rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              <span>ختم وإغلاق الشفت</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REPORTS & QUICK COPY -->
+      <section class="view-section" id="view-reports">
+        <div class="card-3d" style="margin-bottom: 18px;">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">تقرير نهاية اليوم الموحد</h2>
+              <p class="section-desc">يجمع حركة الشفت الصباحي والشفت الليلي للتاريخ المحدد في خلاصة واحدة.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <input type="date" class="input" id="reportDatePicker" style="width: auto;" />
+              <button type="button" class="btn btn-primary btn-sm" id="copyDaySummaryBtn">نسخ تقرير اليوم</button>
+            </div>
+          </div>
+          <div id="dayUnifiedSummary"></div>
+        </div>
+
+        <div class="reports-grid">
+          <!-- Template 1: Full Inventory -->
+          <div class="card-3d">
+            <div class="section-head" style="margin-bottom: 6px;">
+              <h3 class="section-title" style="font-size: 0.98rem;">1. جرد شامل لليوم</h3>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="previewFull">نسخ الجرد الشامل</button>
+            </div>
+            <p class="section-desc">كل المعلومات: الافتتاح، الإغلاق، الزيادة، المصاريف، والملاحظات.</p>
+            <div class="report-preview" id="previewFull"></div>
+          </div>
+
+          <!-- Template 2: Remaining Cash Only -->
+          <div class="card-3d">
+            <div class="section-head" style="margin-bottom: 6px;">
+              <h3 class="section-title" style="font-size: 0.98rem;">2. المبالغ الكلية المتبقية</h3>
+              <button type="button" class="btn btn-success btn-sm" data-copy-target="previewTotals">نسخ المتبقي فقط</button>
+            </div>
+            <p class="section-desc">فقط المبالغ الموجودة حالياً بكل صندوق (والكارتون والبرنامج).</p>
+            <div class="report-preview" id="previewTotals"></div>
+          </div>
+
+          <!-- Template 3: Movement & Delta Only -->
+          <div class="card-3d">
+            <div class="section-head" style="margin-bottom: 6px;">
+              <h3 class="section-title" style="font-size: 0.98rem;">3. الفتح والتعزيل وفرق الزيادة</h3>
+              <button type="button" class="btn btn-warning btn-sm" data-copy-target="previewDelta">نسخ الزيادة والحركة</button>
+            </div>
+            <p class="section-desc">أول ما فتح المحل + من عزل + شكد فرق الزيادة لكل صندوق.</p>
+            <div class="report-preview" id="previewDelta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SHIFT HISTORY -->
+      <section class="view-section" id="view-history">
+        <div class="card-3d">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">سجل الشفتات المختومة</h2>
+              <p class="section-desc">أرشيف كامل للشفتات الصباحية والليلية مع تفاصيل الصناديق والملاحظات.</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <select class="select" id="historyTypeFilter" style="width: auto;">
+                <option value="all">كل الشفتات</option>
+                <option value="morning">صباحي فقط</option>
+                <option value="night">ليلي فقط</option>
+              </select>
+              <input type="date" class="input" id="historyDateFilter" style="width: auto;" />
+              <button type="button" class="btn btn-ghost btn-sm" id="resetHistoryFilterBtn">الكل</button>
+            </div>
+          </div>
+
+          <div id="historyTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- 4. OWNER / ADMIN PANEL -->
+      <section class="view-section" id="view-owner">
+        <div id="ownerLockedCard" class="card-3d" style="text-align: center; padding: 36px 20px;">
+          <h2 class="section-title" style="justify-content: center; margin-bottom: 8px;">لوحة إدارة المالك مقفولة</h2>
+          <p class="section-desc" style="margin-bottom: 18px;">
+            أدخل رمز الإدارة للوصول إلى التعديل الكامل، التنبيهات والفروقات، التصفير الجزئي/الكلي، النسخ الاحتياطي، وإعدادات Firebase.
+          </p>
+          <button type="button" class="btn btn-warning" id="unlockOwnerPanelBtn">فتح لوحة المالك برمز الإدارة</button>
+        </div>
+
+        <div id="ownerUnlockedContent" style="display: none;">
+          <!-- Owner Top Controls -->
+          <div class="card-3d" style="margin-bottom: 18px;">
+            <div class="section-head" style="margin-bottom: 0;">
+              <div>
+                <h2 class="section-title">تحكم وصلاحيات المالك الكاملة</h2>
+                <p class="section-desc">يمكنك تعديل أي رقم أو تاريخ أو ملاحظة، وتصفير أي صندوق أو كل المحل.</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="openInitialBalanceModalBtn">ضبط الرصيد الافتتاحي الأول</button>
+                <button type="button" class="btn btn-warning btn-sm" id="openResetModalBtn">تصفير / سحب أرباح (جزئي أو كلي)</button>
+                <button type="button" class="btn btn-danger btn-sm" id="lockOwnerNowBtn">قفل الإدارة فوراً</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerts & Discrepancies (Owner Only) -->
+          <div class="card-3d" style="margin-bottom: 18px;">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">تنبيهات الفروقات والنقص (خاصة بالمالك)</h3>
+                <p class="section-desc">تظهر هنا أي حالات نقص غير مبررة أو ملاحظات استلام/تعزيل تستوجب الانتباه.</p>
+              </div>
+              <span class="badge badge-danger" id="alertsCountBadge">0 تنبيه</span>
+            </div>
+            <div id="ownerAlertsList"></div>
+          </div>
+
+          <!-- Full Editable History for Owner -->
+          <div class="card-3d" style="margin-bottom: 18px;">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">إدارة وتعديل سجل الشفتات</h3>
+                <p class="section-desc">تعديل أي رقم أو تاريخ أو وقت أو ملاحظة أو حذف سجل خاطئ.</p>
+              </div>
+            </div>
+            <div id="ownerHistoryContainer"></div>
+          </div>
+
+          <!-- Backup & Firebase Integration Placeholders -->
+          <div class="boxes-grid">
+            <!-- Backup / Restore -->
+            <div class="card-3d">
+              <div class="section-head">
+                <div>
+                  <h3 class="section-title">النسخ الاحتياطي المحلي (JSON)</h3>
+                  <p class="section-desc">احفظ نسخة من بياناتك على الجهاز أو استرجعها بأي وقت.</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-success btn-sm" id="exportBackupBtn">تصدير نسخة احتياطية</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="importBackupTriggerBtn">استيراد نسخة احتياطية</button>
+                <input type="file" id="importBackupFile" accept=".json,application/json" style="display: none;" />
+              </div>
+            </div>
+
+            <!-- Firebase Ready Config -->
+            <div class="card-3d">
+              <div class="section-head">
+                <div>
+                  <h3 class="section-title">إعدادات الربط السحابي (Firebase)</h3>
+                  <p class="section-desc">جاهز لربط Firebase Realtime Database عند اكتمال التجربة المحلية.</p>
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-bottom: 10px;">
+                <label class="field-label" for="fbDatabaseUrl">Database URL</label>
+                <input type="text" class="input" id="fbDatabaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              </div>
+
+              <div class="field-group" style="margin-bottom: 10px;">
+                <label class="field-label" for="fbApiKey">API Key / Token (اختياري حسب قواعد القراءة/الكتابة)</label>
+                <input type="text" class="input" id="fbApiKey" placeholder="أدخل المفتاح أو التوكن هنا عند الربط" />
+              </div>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn btn-primary btn-sm" id="saveFirebaseConfigBtn">حفظ إعدادات Firebase</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="testSkeletonSyncBtn">معاينة تحميل الظل (Skeleton)</button>
+                <span class="badge badge-info" id="fbStatusBadge">وضع محلي حالياً</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Change Admin Pin -->
+          <div class="card-3d" style="margin-top: 18px;">
+            <div class="section-head" style="margin-bottom: 10px;">
+              <div>
+                <h3 class="section-title">تغيير رمز دخول المالك</h3>
+                <p class="section-desc">الرمز الافتراضي الحالي هو <strong>1234</strong> — يُنصح بتغييره إلى رمزك الخاص.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; max-width: 380px; flex-wrap: wrap;">
+              <input type="password" class="input" id="newOwnerPinInput" placeholder="الرمز الجديد (4 أرقام أو أكثر)" style="flex: 1; min-width: 180px;" />
+              <button type="button" class="btn btn-warning btn-sm" id="updateOwnerPinBtn">تحديث الرمز</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
 
-    <script>
-        window.onload = () => {
-            setTimeout(() => {
-                document.getElementById('loader-wrapper').classList.add('fade-out');
-                document.getElementById('main-ui').classList.add('show-ui');
-            }, 2500);
+  <!-- CUSTOM MODAL -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">نافذة النظام</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="modalCloseBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "shop_ledger_v1_state";
+      const DEFAULT_PIN = "1234";
+
+      const BOX_META = [
+        { key: "phones", label: "صندوق التليفونات" },
+        { key: "accessories", label: "صندوق الإكسسوارات" },
+        { key: "repair", label: "صندوق التصليح" },
+        { key: "karton", label: "الرصيد — الكارتون" },
+        { key: "program", label: "الرصيد — البرنامج (إنتشار)" }
+      ];
+
+      function emptyAmounts() {
+        return { phones: 0, accessories: 0, repair: 0, karton: 0, program: 0 };
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function nowTimeStr() {
+        const d = new Date();
+        return d.toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function defaultState() {
+        const t = todayISO();
+        return {
+          theme: "dark",
+          ownerPin: DEFAULT_PIN,
+          initialOpening: emptyAmounts(),
+          currentOpening: emptyAmounts(),
+          openingSourceLabel: "الرصيد الافتتاحي الأول",
+          openingTimestamp: "بداية النظام",
+          handoverConfirmed: false,
+          handoverNote: "",
+          draft: {
+            shiftType: "morning",
+            workerName: "",
+            date: t,
+            amounts: emptyAmounts(),
+            notes: { phones: "", accessories: "", repair: "", balance: "" },
+            expenseAmount: 0,
+            expenseNote: ""
+          },
+          shifts: [],
+          resets: [],
+          firebase: {
+            databaseUrl: "",
+            apiKey: "",
+            enabled: false
+          }
         };
-    </script>
+      }
+
+      let state = loadState();
+      let isOwnerUnlocked = false;
+      let activeTab = "shift";
+      let modalResolve = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            initialOpening: { ...emptyAmounts(), ...(parsed.initialOpening || {}) },
+            currentOpening: { ...emptyAmounts(), ...(parsed.currentOpening || {}) },
+            draft: {
+              ...defaultState().draft,
+              ...(parsed.draft || {}),
+              amounts: { ...emptyAmounts(), ...((parsed.draft && parsed.draft.amounts) || {}) },
+              notes: { phones: "", accessories: "", repair: "", balance: "", ...((parsed.draft && parsed.draft.notes) || {}) }
+            },
+            firebase: { ...defaultState().firebase, ...(parsed.firebase || {}) }
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast("تعذر الحفظ المحلي — تحقق من مساحة المتصفح", "danger");
+        }
+      }
+
+      // Formatting helpers
+      function parseMoney(val) {
+        if (typeof val === "number") return Number.isFinite(val) ? Math.round(val) : 0;
+        const cleaned = String(val || "").replace(/[^\d.-]/g, "");
+        const num = parseInt(cleaned, 10);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function formatMoney(num) {
+        const n = Math.round(Number(num) || 0);
+        const absStr = Math.abs(n).toLocaleString("en-US");
+        return n < 0 ? `-${absStr}` : absStr;
+      }
+
+      function formatMoneyInputStr(val) {
+        const cleaned = String(val || "").replace(/[^\d]/g, "");
+        if (!cleaned) return "";
+        return parseInt(cleaned, 10).toLocaleString("en-US");
+      }
+
+      function combinedBalance(obj) {
+        return (Number(obj.karton) || 0) + (Number(obj.program) || 0);
+      }
+
+      function totalAll(obj) {
+        return (Number(obj.phones) || 0) +
+               (Number(obj.accessories) || 0) +
+               (Number(obj.repair) || 0) +
+               (Number(obj.karton) || 0) +
+               (Number(obj.program) || 0);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Toast
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(8px)";
+          el.style.transition = "all 200ms ease";
+          setTimeout(() => el.remove(), 220);
+        }, 2800);
+      }
+
+      // Custom Modal (No native alert/confirm/prompt)
+      function openModal({ title, bodyHtml, buttons = [] }) {
+        return new Promise((resolve) => {
+          modalResolve = resolve;
+          const backdrop = document.getElementById("customModal");
+          document.getElementById("modalTitle").textContent = title;
+          document.getElementById("modalBody").innerHTML = bodyHtml;
+          const footer = document.getElementById("modalFooter");
+          footer.innerHTML = "";
+
+          buttons.forEach((btnCfg) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `btn btn-sm ${btnCfg.className || "btn-ghost"}`;
+            b.textContent = btnCfg.label;
+            b.addEventListener("click", () => {
+              const val = typeof btnCfg.onClick === "function" ? btnCfg.onClick() : btnCfg.value;
+              if (val !== false) {
+                closeModal(val);
+              }
+            });
+            footer.appendChild(b);
+          });
+
+          backdrop.classList.add("open");
+          pushHistoryState("modal");
+        });
+      }
+
+      function closeModal(result = null, fromPopstate = false) {
+        const backdrop = document.getElementById("customModal");
+        if (!backdrop.classList.contains("open")) return;
+        backdrop.classList.remove("open");
+        if (!fromPopstate && window.history.state && window.history.state.layer === "modal") {
+          window.history.back();
+        }
+        if (modalResolve) {
+          const r = modalResolve;
+          modalResolve = null;
+          r(result);
+        }
+      }
+
+      document.getElementById("modalCloseBtn").addEventListener("click", () => closeModal(null));
+      document.getElementById("customModal").addEventListener("click", (e) => {
+        if (e.target.id === "customModal") closeModal(null);
+      });
+
+      // Browser Back Button Navigation
+      function pushHistoryState(layer, tabName = activeTab) {
+        try {
+          window.history.pushState({ layer, tab: tabName }, "");
+        } catch (e) {}
+      }
+
+      window.addEventListener("popstate", (event) => {
+        const modalBackdrop = document.getElementById("customModal");
+        if (modalBackdrop.classList.contains("open")) {
+          closeModal(null, true);
+          return;
+        }
+        const targetTab = (event.state && event.state.tab) || "shift";
+        setTab(targetTab, false);
+      });
+
+      function setTab(tabName, recordHistory = true) {
+        if (tabName === "owner" && !isOwnerUnlocked) {
+          activeTab = "owner";
+          updateTabUI();
+          promptOwnerPin().then((ok) => {
+            if (ok) {
+              renderOwnerPanel();
+            } else {
+              setTab("shift", false);
+            }
+          });
+          return;
+        }
+
+        activeTab = tabName;
+        updateTabUI();
+        if (recordHistory) {
+          pushHistoryState("tab", tabName);
+        }
+
+        if (tabName === "reports") renderReports();
+        if (tabName === "history") renderHistory();
+        if (tabName === "owner" && isOwnerUnlocked) renderOwnerPanel();
+      }
+
+      function updateTabUI() {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === activeTab);
+        });
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `view-${activeTab}`);
+        });
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setTab(btn.dataset.tab, true));
+      });
+
+      // Theme Toggle (Light / Dark)
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const isDark = state.theme === "dark";
+        document.getElementById("themeText").textContent = isDark ? "نهاري" : "ليلي";
+        document.getElementById("themeIcon").innerHTML = isDark
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      }
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+      });
+
+      // Owner Auth & Quick Lock
+      function updateOwnerHeaderUI() {
+        const badge = document.getElementById("activeOwnerBadge");
+        const btn = document.getElementById("ownerActionBtn");
+        const text = document.getElementById("ownerBtnText");
+        const icon = document.getElementById("ownerBtnIcon");
+
+        if (isOwnerUnlocked) {
+          badge.textContent = "وضع المالك (مفتوح)";
+          text.textContent = "قفل الإدارة";
+          btn.className = "btn btn-sm btn-danger";
+          icon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+          document.getElementById("ownerLockedCard").style.display = "none";
+          document.getElementById("ownerUnlockedContent").style.display = "block";
+        } else {
+          badge.textContent = "وضع العامل";
+          text.textContent = "دخول المالك";
+          btn.className = "btn btn-sm btn-warning";
+          icon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+          document.getElementById("ownerLockedCard").style.display = "block";
+          document.getElementById("ownerUnlockedContent").style.display = "none";
+        }
+      }
+
+      async function promptOwnerPin() {
+        const pin = await openModal({
+          title: "تحقق رمز المالك",
+          bodyHtml: `
+            <div class="field-group">
+              <label class="field-label" for="modalPinInput">أدخل رمز الإدارة الخاص بالمالك</label>
+              <input type="password" class="input" id="modalPinInput" placeholder="رمز الدخول..." autocomplete="off" />
+            </div>
+          `,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: null },
+            {
+              label: "تأكيد الدخول",
+              className: "btn-warning",
+              onClick: () => document.getElementById("modalPinInput").value
+            }
+          ]
+        });
+
+        if (pin === null) return false;
+        if (pin === state.ownerPin) {
+          isOwnerUnlocked = true;
+          updateOwnerHeaderUI();
+          showToast("تم فتح صلاحيات المالك", "success");
+          return true;
+        } else {
+          showToast("رمز المالك غير صحيح", "danger");
+          return false;
+        }
+      }
+
+      function lockOwnerPanel() {
+        isOwnerUnlocked = false;
+        updateOwnerHeaderUI();
+        if (activeTab === "owner") {
+          setTab("shift", true);
+        }
+        showToast("تم قفل لوحة الإدارة", "info");
+      }
+
+      document.getElementById("ownerActionBtn").addEventListener("click", () => {
+        if (isOwnerUnlocked) {
+          lockOwnerPanel();
+        } else {
+          setTab("owner", true);
+        }
+      });
+
+      document.getElementById("unlockOwnerPanelBtn").addEventListener("click", async () => {
+        const ok = await promptOwnerPin();
+        if (ok) renderOwnerPanel();
+      });
+
+      document.getElementById("lockOwnerNowBtn").addEventListener("click", lockOwnerPanel);
+
+      // Draft & Live Calculations
+      function syncDraftToUI() {
+        const d = state.draft;
+        document.getElementById("shiftTypeMorning").classList.toggle("active", d.shiftType === "morning");
+        document.getElementById("shiftTypeNight").classList.toggle("active", d.shiftType === "night");
+        document.getElementById("workerNameInput").value = d.workerName || "";
+        document.getElementById("shiftDateInput").value = d.date || todayISO();
+
+        document.getElementById("valPhones").value = d.amounts.phones ? formatMoney(d.amounts.phones) : "";
+        document.getElementById("valAccessories").value = d.amounts.accessories ? formatMoney(d.amounts.accessories) : "";
+        document.getElementById("valRepair").value = d.amounts.repair ? formatMoney(d.amounts.repair) : "";
+        document.getElementById("valKarton").value = d.amounts.karton ? formatMoney(d.amounts.karton) : "";
+        document.getElementById("valProgram").value = d.amounts.program ? formatMoney(d.amounts.program) : "";
+
+        document.getElementById("notePhones").value = d.notes.phones || "";
+        document.getElementById("noteAccessories").value = d.notes.accessories || "";
+        document.getElementById("noteRepair").value = d.notes.repair || "";
+        document.getElementById("noteBalance").value = d.notes.balance || "";
+
+        document.getElementById("valExpense").value = d.expenseAmount ? formatMoney(d.expenseAmount) : "";
+        document.getElementById("noteExpense").value = d.expenseNote || "";
+
+        recalculateShiftUI();
+      }
+
+      function readDraftFromInputs() {
+        state.draft.workerName = document.getElementById("workerNameInput").value.trim();
+        state.draft.date = document.getElementById("shiftDateInput").value || todayISO();
+
+        state.draft.amounts = {
+          phones: parseMoney(document.getElementById("valPhones").value),
+          accessories: parseMoney(document.getElementById("valAccessories").value),
+          repair: parseMoney(document.getElementById("valRepair").value),
+          karton: parseMoney(document.getElementById("valKarton").value),
+          program: parseMoney(document.getElementById("valProgram").value)
+        };
+
+        state.draft.notes = {
+          phones: document.getElementById("notePhones").value.trim(),
+          accessories: document.getElementById("noteAccessories").value.trim(),
+          repair: document.getElementById("noteRepair").value.trim(),
+          balance: document.getElementById("noteBalance").value.trim()
+        };
+
+        state.draft.expenseAmount = parseMoney(document.getElementById("valExpense").value);
+        state.draft.expenseNote = document.getElementById("noteExpense").value.trim();
+      }
+
+      function computeDeltas(closingAmounts, expenseAmt) {
+        const op = state.currentOpening;
+        const phonesDelta = (closingAmounts.phones - op.phones) + (closingAmounts.phones > 0 || op.phones > 0 ? 0 : 0);
+        const accessoriesDelta = closingAmounts.accessories - op.accessories;
+        const repairDelta = closingAmounts.repair - op.repair;
+
+        const openBal = combinedBalance(op);
+        const closeBal = combinedBalance(closingAmounts);
+        const balanceDelta = closeBal - openBal;
+
+        // Expenses recorded during shift are added back to movement so logged expenses don't show as loss
+        const rawSumDelta = phonesDelta + accessoriesDelta + repairDelta + balanceDelta;
+        const adjustedTotalDelta = rawSumDelta + (expenseAmt || 0);
+
+        return {
+          phones: phonesDelta,
+          accessories: accessoriesDelta,
+          repair: repairDelta,
+          balance: balanceDelta,
+          totalWithExpenses: adjustedTotalDelta
+        };
+      }
+
+      function styleDeltaBadge(el, val) {
+        el.classList.remove("badge-success", "badge-danger", "badge-info");
+        if (val > 0) {
+          el.classList.add("badge-success");
+          el.textContent = `زيادة: +${formatMoney(val)}`;
+        } else if (val < 0) {
+          el.classList.add("badge-danger");
+          el.textContent = `نقص: ${formatMoney(val)}`;
+        } else {
+          el.classList.add("badge-info");
+          el.textContent = `زيادة: 0`;
+        }
+      }
+
+      function recalculateShiftUI() {
+        const op = state.currentOpening;
+        const cl = state.draft.amounts;
+        const exp = state.draft.expenseAmount || 0;
+
+        document.getElementById("openingSourceBadge").textContent = state.openingSourceLabel || "افتتاحي";
+        document.getElementById("kpiOpeningTotal").textContent = formatMoney(totalAll(op));
+        document.getElementById("kpiOpeningTime").textContent = `آخر تحديث: ${state.openingTimestamp || "-"}`;
+
+        document.getElementById("kpiClosingTotal").textContent = formatMoney(totalAll(cl));
+        document.getElementById("kpiClosingBoxesSub").textContent =
+          `كارتون: ${formatMoney(cl.karton)} | برنامج: ${formatMoney(cl.program)}`;
+
+        document.getElementById("kpiExpensesTotal").textContent = formatMoney(exp);
+        document.getElementById("kpiExpensesReasonSub").textContent =
+          state.draft.expenseNote ? state.draft.expenseNote : (exp > 0 ? "مصروف مسجل بدون سبب" : "لا توجد مصاريف مسجلة");
+
+        const deltas = computeDeltas(cl, exp);
+        const totalEl = document.getElementById("kpiDeltaTotal");
+        totalEl.textContent = (deltas.totalWithExpenses > 0 ? "+" : "") + formatMoney(deltas.totalWithExpenses);
+        totalEl.className = "kpi-value " + (deltas.totalWithExpenses > 0 ? "pos-num" : deltas.totalWithExpenses < 0 ? "neg-num" : "");
+
+        // Box hints & badges
+        document.getElementById("openPhonesHint").textContent = `الاستلام: ${formatMoney(op.phones)}`;
+        document.getElementById("openAccessoriesHint").textContent = `الاستلام: ${formatMoney(op.accessories)}`;
+        document.getElementById("openRepairHint").textContent = `الاستلام: ${formatMoney(op.repair)}`;
+        document.getElementById("openKartonHint").textContent = formatMoney(op.karton);
+        document.getElementById("openProgramHint").textContent = formatMoney(op.program);
+
+        document.getElementById("currentCombinedBalance").textContent = formatMoney(combinedBalance(cl));
+        document.getElementById("openCombinedBalanceHint").textContent = `بداية الشفت: ${formatMoney(combinedBalance(op))}`;
+
+        styleDeltaBadge(document.getElementById("deltaPhonesBadge"), deltas.phones);
+        styleDeltaBadge(document.getElementById("deltaAccessoriesBadge"), deltas.accessories);
+        styleDeltaBadge(document.getElementById("deltaRepairBadge"), deltas.repair);
+        styleDeltaBadge(document.getElementById("deltaBalanceBadge"), deltas.balance);
+
+        // Handover Card UI
+        const hBadge = document.getElementById("handoverStatusBadge");
+        const hDetails = document.getElementById("handoverDetails");
+        if (state.handoverConfirmed) {
+          hBadge.innerHTML = `<span class="badge badge-success">تم تأكيد الاستلام</span>`;
+        } else if (state.handoverNote) {
+          hBadge.innerHTML = `<span class="badge badge-warning">ملاحظة استلام مسجلة</span>`;
+        } else {
+          hBadge.innerHTML = `<span class="badge badge-info">بانتظار التأكيد</span>`;
+        }
+
+        hDetails.innerHTML = `
+          <span><strong>المصدر:</strong> ${escapeHtml(state.openingSourceLabel)}</span>
+          <span><strong>نقالات:</strong> ${formatMoney(op.phones)}</span>
+          <span><strong>إكسسوارات:</strong> ${formatMoney(op.accessories)}</span>
+          <span><strong>تصليح:</strong> ${formatMoney(op.repair)}</span>
+          <span><strong>كارتون:</strong> ${formatMoney(op.karton)}</span>
+          <span><strong>برنامج:</strong> ${formatMoney(op.program)}</span>
+          ${state.handoverNote ? `<span style="color: var(--warning); font-weight:700;">ملاحظة: ${escapeHtml(state.handoverNote)}</span>` : ""}
+        `;
+      }
+
+      // Bind shift inputs
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.draft.shiftType = btn.dataset.shiftType;
+          document.getElementById("shiftTypeMorning").classList.toggle("active", state.draft.shiftType === "morning");
+          document.getElementById("shiftTypeNight").classList.toggle("active", state.draft.shiftType === "night");
+          saveState();
+        });
+      });
+
+      document.querySelectorAll(".box-money-input, #valExpense").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          inp.value = formatMoneyInputStr(inp.value);
+          readDraftFromInputs();
+          recalculateShiftUI();
+          saveState();
+        });
+      });
+
+      ["workerNameInput", "shiftDateInput", "notePhones", "noteAccessories", "noteRepair", "noteBalance", "noteExpense"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          readDraftFromInputs();
+          recalculateShiftUI();
+          saveState();
+        });
+      });
+
+      document.getElementById("saveDraftBtn").addEventListener("click", () => {
+        readDraftFromInputs();
+        saveState();
+        showToast("تم حفظ المسودة الحالية", "success");
+      });
+
+      document.getElementById("clearDraftBtn").addEventListener("click", async () => {
+        const ok = await openModal({
+          title: "مسح حقول الشفت الحالي",
+          bodyHtml: `<p style="margin:0; color:var(--text-muted);">هل تريد تفريغ الحقول المدخلة في الشفت الحالي؟ لن يتأثر سجل الشفتات المختومة.</p>`,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: false },
+            { label: "تفريغ الحقول", className: "btn-danger", value: true }
+          ]
+        });
+        if (!ok) return;
+        state.draft = {
+          ...state.draft,
+          amounts: emptyAmounts(),
+          notes: { phones: "", accessories: "", repair: "", balance: "" },
+          expenseAmount: 0,
+          expenseNote: ""
+        };
+        saveState();
+        syncDraftToUI();
+        showToast("تم تفريغ الحقول", "info");
+      });
+
+      // Handover Actions
+      document.getElementById("confirmHandoverBtn").addEventListener("click", () => {
+        state.handoverConfirmed = true;
+        saveState();
+        recalculateShiftUI();
+        showToast("تم تأكيد استلام بداية الشفت", "success");
+      });
+
+      document.getElementById("reportHandoverDiffBtn").addEventListener("click", async () => {
+        const note = await openModal({
+          title: "تسجيل ملاحظة أو فرق عند الاستلام",
+          bodyHtml: `
+            <div class="field-group">
+              <label class="field-label" for="handoverNoteInput">اكتب تفاصيل الفرق أو الملاحظة عند استلام المحل</label>
+              <textarea class="textarea" id="handoverNoteInput" placeholder="مثال: نقص في صندوق الإكسسوارات 15,000 عند الاستلام...">${escapeHtml(state.handoverNote || "")}</textarea>
+            </div>
+          `,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: null },
+            { label: "حفظ الملاحظة", className: "btn-warning", onClick: () => document.getElementById("handoverNoteInput").value.trim() }
+          ]
+        });
+        if (note === null) return;
+        state.handoverNote = note;
+        state.handoverConfirmed = true;
+        saveState();
+        recalculateShiftUI();
+        showToast("تم تسجيل ملاحظة الاستلام", "warning");
+      });
+
+      // Seal Shift Modal
+      document.getElementById("openSealModalBtn").addEventListener("click", async () => {
+        readDraftFromInputs();
+        const d = state.draft;
+        const deltas = computeDeltas(d.amounts, d.expenseAmount);
+        const shiftLabel = d.shiftType === "morning" ? "صباحي" : "ليلي";
+
+        const finalNote = await openModal({
+          title: `ختم وإغلاق الشفت (${shiftLabel})`,
+          bodyHtml: `
+            <div class="mini-stat-bar" style="margin-bottom: 12px;">
+              <span><strong>العامل:</strong> ${escapeHtml(d.workerName || "غير محدد")}</span>
+              <span><strong>التاريخ:</strong> ${escapeHtml(d.date)}</span>
+              <span><strong>الزيادة الإجمالية:</strong> <strong class="${deltas.totalWithExpenses < 0 ? "neg-num" : "pos-num"}">${formatMoney(deltas.totalWithExpenses)}</strong></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="closingGeneralNoteInput">هل توجد أي ملاحظة عامة أو مشكلة صارت اليوم؟ (اختياري)</label>
+              <textarea class="textarea" id="closingGeneralNoteInput" placeholder="اكتب أي ملاحظة عامة عن اليوم أو مشاكل أو أمور مهمة للمالك..."></textarea>
+            </div>
+          `,
+          buttons: [
+            { label: "تراجع", className: "btn-ghost", value: null },
+            {
+              label: "تأكيد الختم وإغلاق الشفت",
+              className: "btn-primary",
+              onClick: () => document.getElementById("closingGeneralNoteInput").value.trim()
+            }
+          ]
+        });
+
+        if (finalNote === null) return;
+
+        const sealedAtTime = nowTimeStr();
+        const record = {
+          id: "sh_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          date: d.date,
+          time: sealedAtTime,
+          shiftType: d.shiftType,
+          workerName: d.workerName || "عامل المحل",
+          opening: { ...state.currentOpening },
+          closing: { ...d.amounts },
+          notes: { ...d.notes },
+          expenseAmount: d.expenseAmount || 0,
+          expenseNote: d.expenseNote || "",
+          generalNote: finalNote,
+          handoverNote: state.handoverNote || "",
+          deltas
+        };
+
+        state.shifts.unshift(record);
+
+        // Next opening becomes this shift's closing
+        state.currentOpening = { ...d.amounts };
+        state.openingSourceLabel = `ختم شفت ${shiftLabel} (${record.workerName}) — ${record.date}`;
+        state.openingTimestamp = `${record.date} ${record.time}`;
+        state.handoverConfirmed = false;
+        state.handoverNote = "";
+
+        // Reset draft closing fields for next shift
+        state.draft = {
+          shiftType: d.shiftType === "morning" ? "night" : "morning",
+          workerName: d.workerName,
+          date: todayISO(),
+          amounts: emptyAmounts(),
+          notes: { phones: "", accessories: "", repair: "", balance: "" },
+          expenseAmount: 0,
+          expenseNote: ""
+        };
+
+        saveState();
+        syncDraftToUI();
+        showToast(`تم ختم الشفت ال${shiftLabel} وحفظه في السجل`, "success");
+      });
+
+      // Reports Generation (3 Templates + Unified Day Report)
+      function getLatestShift() {
+        return state.shifts.length > 0 ? state.shifts[0] : null;
+      }
+
+      function buildReportTexts() {
+        const latest = getLatestShift();
+        const op = latest ? latest.opening : state.currentOpening;
+        const cl = latest ? latest.closing : state.draft.amounts;
+        const expAmt = latest ? latest.expenseAmount : state.draft.expenseAmount;
+        const expNote = latest ? latest.expenseNote : state.draft.expenseNote;
+        const metaInfo = latest
+          ? `التاريخ: ${latest.date} | الوقت: ${latest.time} | الشفت: ${latest.shiftType === "morning" ? "صباحي" : "ليلي"} | العامل: ${latest.workerName}`
+          : `التاريخ: ${state.draft.date} | حالة: جرد حالي غير مختوم`;
+
+        const dPhones = cl.phones - op.phones;
+        const dAcc = cl.accessories - op.accessories;
+        const dRep = cl.repair - op.repair;
+        const dBal = combinedBalance(cl) - combinedBalance(op);
+        const dTotal = dPhones + dAcc + dRep + dBal + (expAmt || 0);
+
+        // Template 1: Full
+        const fullText = [
+          `📋 جرد شامل لليوم`,
+          metaInfo,
+          `────────────────────`,
+          `📱 التليفونات: افتتاح ${formatMoney(op.phones)} | إغلاق ${formatMoney(cl.phones)} | الزيادة ${formatMoney(dPhones)}${latest && latest.notes.phones ? `\n   ملاحظة: ${latest.notes.phones}` : ""}`,
+          `🎧 الإكسسوارات: افتتاح ${formatMoney(op.accessories)} | إغلاق ${formatMoney(cl.accessories)} | الزيادة ${formatMoney(dAcc)}${latest && latest.notes.accessories ? `\n   ملاحظة: ${latest.notes.accessories}` : ""}`,
+          `🛠️ التصليح: افتتاح ${formatMoney(op.repair)} | إغلاق ${formatMoney(cl.repair)} | الزيادة ${formatMoney(dRep)}${latest && latest.notes.repair ? `\n   ملاحظة: ${latest.notes.repair}` : ""}`,
+          `💳 الرصيد (كارتون + برنامج): افتتاح ${formatMoney(combinedBalance(op))} | إغلاق ${formatMoney(combinedBalance(cl))} | الزيادة ${formatMoney(dBal)}`,
+          `   - الكارتون: ${formatMoney(cl.karton)} | البرنامج: ${formatMoney(cl.program)}${latest && latest.notes.balance ? `\n   ملاحظة: ${latest.notes.balance}` : ""}`,
+          `────────────────────`,
+          `💸 المصاريف: ${formatMoney(expAmt)}${expNote ? ` (${expNote})` : ""}`,
+          `📈 إجمالي زيادة الصندوق: ${formatMoney(dTotal)}`,
+          latest && latest.generalNote ? `📝 ملاحظة عامة: ${latest.generalNote}` : ""
+        ].filter(Boolean).join("\n");
+
+        // Template 2: Totals Only
+        const totalsText = [
+          `💰 المبالغ الكلية المتبقية بالمحل`,
+          metaInfo,
+          `────────────────────`,
+          `• التليفونات: ${formatMoney(cl.phones)}`,
+          `• الإكسسوارات: ${formatMoney(cl.accessories)}`,
+          `• التصليح: ${formatMoney(cl.repair)}`,
+          `• الرصيد — الكارتون: ${formatMoney(cl.karton)}`,
+          `• الرصيد — البرنامج: ${formatMoney(cl.program)}`,
+          `• إجمالي الرصيد: ${formatMoney(combinedBalance(cl))}`,
+          `────────────────────`,
+          `المجموع الكلي المتبقي: ${formatMoney(totalAll(cl))}`
+        ].join("\n");
+
+        // Template 3: Opening, Closing, Delta
+        const deltaText = [
+          `📊 جرد الفتح والتعزيل وفرق الزيادة`,
+          metaInfo,
+          `────────────────────`,
+          `• التليفونات: فتح ${formatMoney(op.phones)} ← عزل ${formatMoney(cl.phones)} | الزيادة: ${formatMoney(dPhones)}`,
+          `• الإكسسوارات: فتح ${formatMoney(op.accessories)} ← عزل ${formatMoney(cl.accessories)} | الزيادة: ${formatMoney(dAcc)}`,
+          `• التصليح: فتح ${formatMoney(op.repair)} ← عزل ${formatMoney(cl.repair)} | الزيادة: ${formatMoney(dRep)}`,
+          `• الرصيد الكلي: فتح ${formatMoney(combinedBalance(op))} ← عزل ${formatMoney(combinedBalance(cl))} | الزيادة: ${formatMoney(dBal)}`,
+          `────────────────────`,
+          `إجمالي الزيادة (مع المصاريف): ${formatMoney(dTotal)}`
+        ].join("\n");
+
+        return { fullText, totalsText, deltaText };
+      }
+
+      function buildDayUnifiedText(targetDate) {
+        const dayShifts = state.shifts.filter((s) => s.date === targetDate);
+        const morning = dayShifts.find((s) => s.shiftType === "morning");
+        const night = dayShifts.find((s) => s.shiftType === "night");
+
+        if (dayShifts.length === 0) {
+          return {
+            empty: true,
+            html: `<div class="empty-state"><strong>لا توجد شفتات مختومة بتاريخ ${escapeHtml(targetDate)}</strong><p>اختر تاريخاً آخر أو اختم شفتاً ليظهر في التقرير الموحد.</p></div>`,
+            text: `تقرير يوم ${targetDate}: لا توجد شفتات مختومة مسجلة.`
+          };
+        }
+
+        const totalDayDelta = dayShifts.reduce((acc, s) => acc + (s.deltas ? s.deltas.totalWithExpenses : 0), 0);
+        const totalDayExpenses = dayShifts.reduce((acc, s) => acc + (s.expenseAmount || 0), 0);
+        const lastShift = dayShifts[0];
+
+        const lines = [
+          `🗓️ تقرير نهاية اليوم الموحد — ${targetDate}`,
+          `عدد الشفتات المختومة: ${dayShifts.length} (${morning ? "صباحي ✓" : "صباحي ✕"} | ${night ? "ليلي ✓" : "ليلي ✕"})`,
+          `────────────────────`,
+          ...dayShifts.map((s) =>
+            `• شفت ${s.shiftType === "morning" ? "صباحي" : "ليلي"} (${s.workerName} - ${s.time}): زيادة ${formatMoney(s.deltas ? s.deltas.totalWithExpenses : 0)} | مصاريف ${formatMoney(s.expenseAmount)}`
+          ),
+          `────────────────────`,
+          `إجمالي مصاريف اليوم: ${formatMoney(totalDayExpenses)}`,
+          `إجمالي زيادة الصندوق لليوم: ${formatMoney(totalDayDelta)}`,
+          `المتبقي النهائي بالمحل: ${formatMoney(totalAll(lastShift.closing))}`
+        ];
+
+        const html = `
+          <div class="kpi-grid" style="margin-bottom: 12px;">
+            <div class="kpi-box">
+              <div class="kpi-label"><span>شفتات اليوم</span></div>
+              <div class="kpi-value">${dayShifts.length} شفت</div>
+              <div class="kpi-sub">${morning ? "صباحي مسجل" : "بدون صباحي"} • ${night ? "ليلي مسجل" : "بدون ليلي"}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label"><span>مصاريف اليوم</span></div>
+              <div class="kpi-value">${formatMoney(totalDayExpenses)}</div>
+              <div class="kpi-sub">مجموع الصرفيات المسجلة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label"><span>زيادة اليوم الإجمالية</span></div>
+              <div class="kpi-value ${totalDayDelta < 0 ? "neg-num" : "pos-num"}">${formatMoney(totalDayDelta)}</div>
+              <div class="kpi-sub">حركة الصناديق والرصيد</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label"><span>المتبقي النهائي</span></div>
+              <div class="kpi-value">${formatMoney(totalAll(lastShift.closing))}</div>
+              <div class="kpi-sub">حسب آخر إغلاق في ${escapeHtml(targetDate)}</div>
+            </div>
+          </div>
+          <div class="report-preview" id="unifiedDayTextBox">${escapeHtml(lines.join("\n"))}</div>
+        `;
+
+        return { empty: false, html, text: lines.join("\n") };
+      }
+
+      function renderReports() {
+        const picker = document.getElementById("reportDatePicker");
+        if (!picker.value) picker.value = todayISO();
+
+        const { fullText, totalsText, deltaText } = buildReportTexts();
+        document.getElementById("previewFull").textContent = fullText;
+        document.getElementById("previewTotals").textContent = totalsText;
+        document.getElementById("previewDelta").textContent = deltaText;
+
+        const dayData = buildDayUnifiedText(picker.value);
+        document.getElementById("dayUnifiedSummary").innerHTML = dayData.html;
+      }
+
+      document.getElementById("reportDatePicker").addEventListener("change", renderReports);
+
+      document.getElementById("copyDaySummaryBtn").addEventListener("click", () => {
+        const picker = document.getElementById("reportDatePicker");
+        const d = buildDayUnifiedText(picker.value || todayISO());
+        copyToClipboard(d.text, "تم نسخ تقرير اليوم الموحد");
+      });
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.copyTarget;
+          const txt = document.getElementById(targetId).textContent;
+          copyToClipboard(txt, "تم نسخ الجرد بنجاح");
+        });
+      });
+
+      function copyToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg, "success"),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg, "success");
+      }
+
+      // History Table
+      function renderHistory() {
+        const typeFilter = document.getElementById("historyTypeFilter").value;
+        const dateFilter = document.getElementById("historyDateFilter").value;
+
+        const filtered = state.shifts.filter((s) => {
+          if (typeFilter !== "all" && s.shiftType !== typeFilter) return false;
+          if (dateFilter && s.date !== dateFilter) return false;
+          return true;
+        });
+
+        const container = document.getElementById("historyTableContainer");
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state"><strong>لا توجد سجلات مطابقة</strong><p>عند ختم أي شفت سيظهر هنا بكامل تفاصيله.</p></div>`;
+          return;
+        }
+
+        const rows = filtered.map((s) => {
+          const deltaVal = s.deltas ? s.deltas.totalWithExpenses : 0;
+          const notesSummary = [
+            s.notes.phones ? `تليفونات: ${s.notes.phones}` : "",
+            s.notes.accessories ? `إكسسوارات: ${s.notes.accessories}` : "",
+            s.notes.repair ? `تصليح: ${s.notes.repair}` : "",
+            s.notes.balance ? `رصيد: ${s.notes.balance}` : "",
+            s.expenseAmount ? `مصاريف (${formatMoney(s.expenseAmount)}): ${s.expenseNote || "-"}` : "",
+            s.generalNote ? `عامة: ${s.generalNote}` : ""
+          ].filter(Boolean).join(" | ");
+
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(s.date)}</strong><br/>
+                <span style="color:var(--text-muted); font-size:0.78rem;">${escapeHtml(s.time)}</span>
+              </td>
+              <td>
+                <span class="badge ${s.shiftType === "morning" ? "badge-warning" : "badge-info"}">
+                  ${s.shiftType === "morning" ? "صباحي" : "ليلي"}
+                </span>
+              </td>
+              <td>${escapeHtml(s.workerName)}</td>
+              <td><strong>${formatMoney(totalAll(s.closing))}</strong></td>
+              <td>كارتون: ${formatMoney(s.closing.karton)}<br/>برنامج: ${formatMoney(s.closing.program)}</td>
+              <td class="${deltaVal < 0 ? "neg-num" : "pos-num"}">${deltaVal > 0 ? "+" : ""}${formatMoney(deltaVal)}</td>
+              <td style="max-width: 260px; font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(notesSummary || "لا توجد ملاحظات")}</td>
+            </tr>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ والوقت</th>
+                  <th>الشفت</th>
+                  <th>العامل</th>
+                  <th>المتبقي الكلي</th>
+                  <th>الرصيد</th>
+                  <th>الزيادة</th>
+                  <th>الملاحظات والحركة</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      document.getElementById("historyTypeFilter").addEventListener("change", renderHistory);
+      document.getElementById("historyDateFilter").addEventListener("change", renderHistory);
+      document.getElementById("resetHistoryFilterBtn").addEventListener("click", () => {
+        document.getElementById("historyTypeFilter").value = "all";
+        document.getElementById("historyDateFilter").value = "";
+        renderHistory();
+      });
+
+      // Owner Panel Functions
+      function renderOwnerPanel() {
+        if (!isOwnerUnlocked) return;
+
+        // Alerts
+        const alerts = [];
+        state.shifts.forEach((s) => {
+          if (s.handoverNote) {
+            alerts.push({
+              title: `ملاحظة استلام — شفت ${s.shiftType === "morning" ? "صباحي" : "ليلي"} (${s.date})`,
+              detail: `العامل: ${s.workerName} — ${s.handoverNote}`
+            });
+          }
+          if (s.deltas && s.deltas.totalWithExpenses < 0) {
+            alerts.push({
+              title: `نقص/عجز في حركة الشفت — ${s.date} (${s.shiftType === "morning" ? "صباحي" : "ليلي"})`,
+              detail: `العامل: ${s.workerName} — صافي الفرق: ${formatMoney(s.deltas.totalWithExpenses)}`
+            });
+          }
+        });
+
+        document.getElementById("alertsCountBadge").textContent = `${alerts.length} تنبيه`;
+        const alertsContainer = document.getElementById("ownerAlertsList");
+        if (alerts.length === 0) {
+          alertsContainer.innerHTML = `<div class="empty-state" style="padding: 18px;"><p>لا توجد تنبيهات نقص أو فروقات مسجلة حالياً.</p></div>`;
+        } else {
+          alertsContainer.innerHTML = alerts.map((a) => `
+            <div class="mini-stat-bar" style="margin-bottom: 8px; border-color: rgba(239,68,68,0.35); background: var(--danger-soft);">
+              <div>
+                <strong style="color: var(--danger);">${escapeHtml(a.title)}</strong><br/>
+                <span style="font-size: 0.82rem;">${escapeHtml(a.detail)}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Editable History Table
+        const ownerHist = document.getElementById("ownerHistoryContainer");
+        if (state.shifts.length === 0) {
+          ownerHist.innerHTML = `<div class="empty-state"><p>لا توجد شفتات لتعديلها.</p></div>`;
+        } else {
+          ownerHist.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>النوع</th>
+                    <th>العامل</th>
+                    <th>المتبقي الكلي</th>
+                    <th>ملاحظة عامة</th>
+                    <th>إجراءات المالك</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.shifts.map((s) => `
+                    <tr>
+                      <td>${escapeHtml(s.date)} <span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(s.time)}</span></td>
+                      <td>${s.shiftType === "morning" ? "صباحي" : "ليلي"}</td>
+                      <td>${escapeHtml(s.workerName)}</td>
+                      <td><strong>${formatMoney(totalAll(s.closing))}</strong></td>
+                      <td>${escapeHtml(s.generalNote || "-")}</td>
+                      <td style="white-space: nowrap;">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="window.__editShift('${s.id}')">تعديل</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="window.__deleteShift('${s.id}')">حذف</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        // Firebase fields
+        document.getElementById("fbDatabaseUrl").value = state.firebase.databaseUrl || "";
+        document.getElementById("fbApiKey").value = state.firebase.apiKey || "";
+        document.getElementById("fbStatusBadge").textContent = state.firebase.enabled ? "إعدادات Firebase محفوظة" : "وضع محلي حالياً";
+      }
+
+      // Edit Shift Modal (Owner)
+      window.__editShift = async function (shiftId) {
+        if (!isOwnerUnlocked) return;
+        const idx = state.shifts.findIndex((x) => x.id === shiftId);
+        if (idx === -1) return;
+        const s = state.shifts[idx];
+
+        const updated = await openModal({
+          title: "تعديل بيانات الشفت (صلاحية المالك)",
+          bodyHtml: `
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">التاريخ</label>
+                <input type="date" class="input" id="edDate" value="${escapeHtml(s.date)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">الوقت</label>
+                <input type="text" class="input" id="edTime" value="${escapeHtml(s.time)}" />
+              </div>
+            </div>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">اسم العامل</label>
+                <input type="text" class="input" id="edWorker" value="${escapeHtml(s.workerName)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">نوع الشفت</label>
+                <select class="select" id="edType">
+                  <option value="morning" ${s.shiftType === "morning" ? "selected" : ""}>صباحي</option>
+                  <option value="night" ${s.shiftType === "night" ? "selected" : ""}>ليلي</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">التليفونات</label>
+                <input type="text" class="input money" id="edPhones" value="${formatMoney(s.closing.phones)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">الإكسسوارات</label>
+                <input type="text" class="input money" id="edAcc" value="${formatMoney(s.closing.accessories)}" />
+              </div>
+            </div>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">التصليح</label>
+                <input type="text" class="input money" id="edRep" value="${formatMoney(s.closing.repair)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">المصاريف</label>
+                <input type="text" class="input money" id="edExp" value="${formatMoney(s.expenseAmount)}" />
+              </div>
+            </div>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">الرصيد — الكارتون</label>
+                <input type="text" class="input money" id="edKarton" value="${formatMoney(s.closing.karton)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">الرصيد — البرنامج</label>
+                <input type="text" class="input money" id="edProg" value="${formatMoney(s.closing.program)}" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">ملاحظة عامة</label>
+              <input type="text" class="input" id="edNote" value="${escapeHtml(s.generalNote || "")}" />
+            </div>
+          `,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: null },
+            {
+              label: "حفظ التعديلات",
+              className: "btn-primary",
+              onClick: () => ({
+                date: document.getElementById("edDate").value || s.date,
+                time: document.getElementById("edTime").value.trim() || s.time,
+                workerName: document.getElementById("edWorker").value.trim() || s.workerName,
+                shiftType: document.getElementById("edType").value,
+                phones: parseMoney(document.getElementById("edPhones").value),
+                accessories: parseMoney(document.getElementById("edAcc").value),
+                repair: parseMoney(document.getElementById("edRep").value),
+                karton: parseMoney(document.getElementById("edKarton").value),
+                program: parseMoney(document.getElementById("edProg").value),
+                expenseAmount: parseMoney(document.getElementById("edExp").value),
+                generalNote: document.getElementById("edNote").value.trim()
+              })
+            }
+          ]
+        });
+
+        if (!updated) return;
+
+        s.date = updated.date;
+        s.time = updated.time;
+        s.workerName = updated.workerName;
+        s.shiftType = updated.shiftType;
+        s.closing = {
+          phones: updated.phones,
+          accessories: updated.accessories,
+          repair: updated.repair,
+          karton: updated.karton,
+          program: updated.program
+        };
+        s.expenseAmount = updated.expenseAmount;
+        s.generalNote = updated.generalNote;
+
+        const dPhones = s.closing.phones - s.opening.phones;
+        const dAcc = s.closing.accessories - s.opening.accessories;
+        const dRep = s.closing.repair - s.opening.repair;
+        const dBal = combinedBalance(s.closing) - combinedBalance(s.opening);
+        s.deltas = {
+          phones: dPhones,
+          accessories: dAcc,
+          repair: dRep,
+          balance: dBal,
+          totalWithExpenses: dPhones + dAcc + dRep + dBal + s.expenseAmount
+        };
+
+        if (idx === 0) {
+          state.currentOpening = { ...s.closing };
+        }
+
+        saveState();
+        recalculateShiftUI();
+        renderOwnerPanel();
+        showToast("تم تحديث بيانات الشفت", "success");
+      };
+
+      window.__deleteShift = async function (shiftId) {
+        if (!isOwnerUnlocked) return;
+        const ok = await openModal({
+          title: "حذف سجل شفت",
+          bodyHtml: `<p style="margin:0; color:var(--text-muted);">هل أنت متأكد من حذف هذا السجل نهائياً؟</p>`,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: false },
+            { label: "تأكيد الحذف", className: "btn-danger", value: true }
+          ]
+        });
+        if (!ok) return;
+        state.shifts = state.shifts.filter((x) => x.id !== shiftId);
+        saveState();
+        renderOwnerPanel();
+        showToast("تم حذف السجل", "info");
+      };
+
+      // Initial Balance Modal (Owner)
+      document.getElementById("openInitialBalanceModalBtn").addEventListener("click", async () => {
+        if (!isOwnerUnlocked) return;
+        const op = state.currentOpening;
+
+        const res = await openModal({
+          title: "ضبط الرصيد الافتتاحي الأول للمحل",
+          bodyHtml: `
+            <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">أدخل المبالغ الموجودة في كل صندوق عند بدء العمل لأول مرة.</p>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">صندوق التليفونات</label>
+                <input type="text" class="input money" id="initPhones" value="${formatMoney(op.phones)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">صندوق الإكسسوارات</label>
+                <input type="text" class="input money" id="initAcc" value="${formatMoney(op.accessories)}" />
+              </div>
+            </div>
+            <div class="two-col-mini" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label class="field-label">صندوق التصليح</label>
+                <input type="text" class="input money" id="initRep" value="${formatMoney(op.repair)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">الرصيد — الكارتون</label>
+                <input type="text" class="input money" id="initKarton" value="${formatMoney(op.karton)}" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">الرصيد — البرنامج (إنتشار)</label>
+              <input type="text" class="input money" id="initProg" value="${formatMoney(op.program)}" />
+            </div>
+          `,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: null },
+            {
+              label: "حفظ الافتتاحي",
+              className: "btn-primary",
+              onClick: () => ({
+                phones: parseMoney(document.getElementById("initPhones").value),
+                accessories: parseMoney(document.getElementById("initAcc").value),
+                repair: parseMoney(document.getElementById("initRep").value),
+                karton: parseMoney(document.getElementById("initKarton").value),
+                program: parseMoney(document.getElementById("initProg").value)
+              })
+            }
+          ]
+        });
+
+        if (!res) return;
+        state.initialOpening = { ...res };
+        state.currentOpening = { ...res };
+        state.openingSourceLabel = "الرصيد الافتتاحي للمالك";
+        state.openingTimestamp = `${todayISO()} ${nowTimeStr()}`;
+        saveState();
+        recalculateShiftUI();
+        showToast("تم ضبط الرصيد الافتتاحي", "success");
+      });
+
+      // Partial or Full Reset Modal (Owner)
+      document.getElementById("openResetModalBtn").addEventListener("click", async () => {
+        if (!isOwnerUnlocked) return;
+        const cur = state.currentOpening;
+
+        const resetCfg = await openModal({
+          title: "تصفير / سحب أرباح (جزئي أو كلي)",
+          bodyHtml: `
+            <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">
+              يمكنك تصفير صندوق محدد (مثلاً سحب فلوس التليفونات كلها للتسويق) أو تصفير كافة الصناديق.
+            </p>
+            <div class="field-group" style="margin-bottom: 10px;">
+              <label class="field-label" for="resetTargetSelect">اختر الصندوق المراد تصفيره</label>
+              <select class="select" id="resetTargetSelect">
+                <option value="all">تصفير كافة الصناديق (كلي)</option>
+                <option value="phones">صندوق التليفونات فقط (${formatMoney(cur.phones)})</option>
+                <option value="accessories">صندوق الإكسسوارات فقط (${formatMoney(cur.accessories)})</option>
+                <option value="repair">صندوق التصليح فقط (${formatMoney(cur.repair)})</option>
+                <option value="karton">الرصيد — الكارتون فقط (${formatMoney(cur.karton)})</option>
+                <option value="program">الرصيد — البرنامج فقط (${formatMoney(cur.program)})</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="resetNoteInput">ملاحظة السحب / التصفير (اختياري)</label>
+              <input type="text" class="input" id="resetNoteInput" placeholder="مثال: سحب مبالغ التليفونات للتسويق..." />
+            </div>
+          `,
+          buttons: [
+            { label: "إلغاء", className: "btn-ghost", value: null },
+            {
+              label: "تنفيذ التصفير",
+              className: "btn-warning",
+              onClick: () => ({
+                target: document.getElementById("resetTargetSelect").value,
+                note: document.getElementById("resetNoteInput").value.trim()
+              })
+            }
+          ]
+        });
+
+        if (!resetCfg) return;
+
+        let withdrawnAmount = 0;
+        if (resetCfg.target === "all") {
+          withdrawnAmount = totalAll(state.currentOpening);
+          state.currentOpening = emptyAmounts();
+        } else {
+          withdrawnAmount = state.currentOpening[resetCfg.target] || 0;
+          state.currentOpening[resetCfg.target] = 0;
+        }
+
+        state.resets.unshift({
+          id: "rst_" + Date.now(),
+          date: todayISO(),
+          time: nowTimeStr(),
+          target: resetCfg.target,
+          amount: withdrawnAmount,
+          note: resetCfg.note
+        });
+
+        state.openingSourceLabel = `بعد تصفير (${resetCfg.target === "all" ? "الكل" : resetCfg.target})`;
+        state.openingTimestamp = `${todayISO()} ${nowTimeStr()}`;
+        saveState();
+        recalculateShiftUI();
+        showToast(`تم التصفير وتسجيل سحب بقيمة ${formatMoney(withdrawnAmount)}`, "success");
+      });
+
+      // Backup Export / Import
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `shop-ledger-backup-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير النسخة الاحتياطية", "success");
+      });
+
+      document.getElementById("importBackupTriggerBtn").addEventListener("click", () => {
+        document.getElementById("importBackupFile").click();
+      });
+
+      document.getElementById("importBackupFile").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            applyTheme();
+            updateOwnerHeaderUI();
+            syncDraftToUI();
+            renderOwnerPanel();
+            showToast("تم استيراد النسخة الاحتياطية بنجاح", "success");
+          } catch (err) {
+            showToast("ملف النسخة الاحتياطية غير صالح", "danger");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Firebase Config Save & Skeleton Preview
+      document.getElementById("saveFirebaseConfigBtn").addEventListener("click", () => {
+        const dbUrl = document.getElementById("fbDatabaseUrl").value.trim();
+        const apiKey = document.getElementById("fbApiKey").value.trim();
+        state.firebase = {
+          databaseUrl: dbUrl,
+          apiKey: apiKey,
+          enabled: Boolean(dbUrl)
+        };
+        saveState();
+        document.getElementById("fbStatusBadge").textContent = state.firebase.enabled ? "إعدادات Firebase محفوظة" : "وضع محلي حالياً";
+        document.getElementById("connDot").classList.toggle("cloud", state.firebase.enabled);
+        document.getElementById("connLabel").textContent = state.firebase.enabled ? "إعدادات Firebase جاهزة" : "تخزين محلي نشط";
+        showToast("تم حفظ بيانات الربط السحابي", "success");
+      });
+
+      function showSkeletonPreview(durationMs = 900) {
+        const loader = document.getElementById("skeletonLoader");
+        const activeSec = document.querySelector(".view-section.active");
+        loader.style.display = "block";
+        if (activeSec) activeSec.style.display = "none";
+
+        setTimeout(() => {
+          loader.style.display = "none";
+          if (activeSec) activeSec.style.display = "block";
+        }, durationMs);
+      }
+
+      document.getElementById("testSkeletonSyncBtn").addEventListener("click", () => {
+        showSkeletonPreview(1000);
+        showToast("معاينة تحميل الظل (Skeleton)", "info");
+      });
+
+      // Update Owner PIN
+      document.getElementById("updateOwnerPinBtn").addEventListener("click", () => {
+        if (!isOwnerUnlocked) return;
+        const nextPin = document.getElementById("newOwnerPinInput").value.trim();
+        if (nextPin.length < 4) {
+          showToast("الرمز يجب أن يكون 4 أحرف أو أرقام على الأقل", "warning");
+          return;
+        }
+        state.ownerPin = nextPin;
+        document.getElementById("newOwnerPinInput").value = "";
+        saveState();
+        showToast("تم تحديث رمز دخول المالك", "success");
+      });
+
+      // Initialize App
+      try {
+        window.history.replaceState({ layer: "tab", tab: "shift" }, "");
+      } catch (e) {}
+
+      applyTheme();
+      updateOwnerHeaderUI();
+      syncDraftToUI();
+      if (state.firebase.enabled) {
+        document.getElementById("connDot").classList.add("cloud");
+        document.getElementById("connLabel").textContent = "إعدادات Firebase جاهزة";
+      }
+    })();
+  </script>
 </body>
 </html>
